@@ -276,7 +276,7 @@
 
     function resetChat() {
       feed.innerHTML = '';
-      appendMsg('bot', '<strong>Welcome to Nexrole Profile Analyzer!</strong><br>Share your current skills, education, projects, and target role. I will highlight what to improve and outline a practical roadmap (simulated demo).');
+      appendMsg('bot', '<strong>Welcome to Nexrole Profile Analyzer!</strong><br>Share your current skills, education, projects, and target role. I will highlight what to improve and outline a practical roadmap.');
     }
 
     form.addEventListener('submit', function (e) {

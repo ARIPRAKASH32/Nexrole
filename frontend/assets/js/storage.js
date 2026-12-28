@@ -77,7 +77,7 @@
       skills: ['CI/CD', 'Docker', 'Kubernetes', 'Linux', 'Git', 'Terraform', 'Prometheus', 'Shell Scripting'],
       softSkills: ['Collaboration', 'Root-Cause Analysis', 'Automation Mindset', 'Ownership'],
       learningPath: ['Linux Administration & Git', 'Containerization with Docker', 'CI/CD Pipeline Design', 'Kubernetes Orchestration', 'Metrics & Incident Response'],
-      relatedProjects: ['Zero-Downtime CI/CD Demo', 'Dockerized Multi-Service Lab', 'Alerting Dashboard Stack'],
+      relatedProjects: ['Zero-Downtime CI/CD Lab', 'Dockerized Multi-Service Lab', 'Alerting Dashboard Stack'],
       timeToReady: '7–10 Months',
       status: 'Active'
     },

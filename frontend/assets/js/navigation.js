@@ -55,8 +55,8 @@
       '<a class="nx-nav-link' + isActive('home') + '" href="' + root + 'index.html">Home</a>' +
       '<a class="nx-nav-link' + isActive('careers') + '" href="' + root + 'public/careers.html">Explore Careers</a>' +
       '<a class="nx-nav-link' + isActive('features') + '" href="' + root + 'public/features.html">Features</a>' +
-      '<a class="nx-nav-link" href="' + root + 'learner/dashboard.html">Learner Demo</a>' +
-      '<a class="nx-nav-link" href="' + root + 'admin/dashboard.html">Admin Demo</a>' +
+      '<a class="nx-nav-link" href="' + root + 'learner/dashboard.html">Learner Workspace</a>' +
+      '<a class="nx-nav-link" href="' + root + 'admin/dashboard.html">Admin Console</a>' +
       '</nav>' +
       '<div class="d-flex align-items-center gap-2">' +
       '<button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle color theme"><i class="bi bi-moon-stars"></i></button>' +
