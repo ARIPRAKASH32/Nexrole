@@ -1,0 +1,333 @@
+/* ==========================================================================
+   NEXROLE — Forest Luxury Design System & Core Styles
+   Navigate Your Skills. Discover Your Future.
+   ========================================================================== */
+
+:root {
+  /* Forest Luxury Palette */
+  --ivory: #F7F5EF;
+  --forest: #173D32;
+  --forest-deep: #102B23;
+  --forest-mid: #235043;
+  --forest-soft: #315C4C;
+  --forest-tint: #E8EFEA;
+  --orange: #C87845;
+  --orange-hover: #B16535;
+  --orange-tint: #F7ECE4;
+  --gold: #D6B77A;
+  --gold-deep: #B59352;
+  --gold-tint: #F6F0E1;
+  --charcoal: #292C27;
+  --text-secondary: #77786F;
+  --text-muted: #8E8F85;
+  --soft-surface: #EEECE4;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --border: #E5E1D7;
+  --border-strong: #D3CEC1;
+  --success: #66866B;
+  --success-tint: #EBF1EC;
+  --warning: #D2A04B;
+  --warning-tint: #F8F1E2;
+  --danger: #BD6259;
+  --danger-tint: #F6EAE8;
+
+  /* Semantic Aliases */
+  --bg-page: var(--ivory);
+  --bg-subtle: var(--soft-surface);
+  --bg-card: var(--surface);
+  --text-primary: var(--charcoal);
+  --brand: var(--forest);
+  --brand-hover: var(--forest-deep);
+  --accent: var(--orange);
+
+  /* Typography — Max 2 Families */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing & Layout */
+  --nav-height: 66px;
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 72px;
+  --topbar-height: 62px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  /* Editorial Shadows */
+  --shadow-xs: 0 1px 2px rgba(23, 61, 50, 0.04);
+  --shadow-sm: 0 4px 16px rgba(23, 61, 50, 0.06);
+  --shadow-md: 0 12px 32px rgba(23, 61, 50, 0.09);
+  --shadow-lg: 0 24px 56px rgba(23, 61, 50, 0.14);
+  --shadow-3d: 0 30px 60px -15px rgba(16, 43, 35, 0.24), 0 0 0 1px rgba(214, 183, 122, 0.16);
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-luxury);
+  --transition: 280ms var(--ease-luxury);
+  --transition-slow: 520ms var(--ease-luxury);
+}
+
+/* Dark Forest Luxury Theme (no blues/purples/neons) */
+[data-theme="dark"] {
+  --bg-page: #0F1A16;
+  --bg-subtle: #14221D;
+  --bg-card: #182923;
+  --surface: #182923;
+  --surface-elevated: #1E332B;
+  --soft-surface: #14221D;
+  --border: #263D34;
+  --border-strong: #335045;
+  --text-primary: #F2EFE7;
+  --charcoal: #F2EFE7;
+  --text-secondary: #A9ADA3;
+  --text-muted: #7F877D;
+  --forest-tint: #1E352C;
+  --orange-tint: #352319;
+  --gold-tint: #2F291A;
+  --success-tint: #1E3023;
+  --warning-tint: #312817;
+  --danger-tint: #341F1D;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.45);
+  --shadow-3d: 0 30px 60px -15px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(214, 183, 122, 0.2);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.62;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* Editorial Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.font-editorial em,
+em.editorial-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.display-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--forest);
+}
+
+[data-theme="dark"] .display-hero {
+  color: #F4F0E6;
+}
+
+.display-section {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+
+.section-kicker::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--gold-deep);
+  display: inline-block;
+}
+
+.lead-copy {
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Color Helpers */
+.text-forest { color: var(--forest) !important; }
+[data-theme="dark"] .text-forest { color: var(--gold) !important; }
+.text-orange { color: var(--orange) !important; }
+.text-gold { color: var(--gold-deep) !important; }
+[data-theme="dark"] .text-gold { color: var(--gold) !important; }
+.text-secondary-tone { color: var(--text-secondary) !important; }
+.text-success-tone { color: var(--success) !important; }
+.text-warning-tone { color: var(--warning) !important; }
+.text-danger-tone { color: var(--danger) !important; }
+
+.bg-ivory { background-color: var(--bg-page); }
+.bg-soft { background-color: var(--bg-subtle); }
+.bg-forest { background-color: var(--forest); color: #F7F5EF; }
+.bg-forest-deep { background-color: var(--forest-deep); color: #F7F5EF; }
+
+/* Subtle Editorial Grain / Grid Pattern */
+.pattern-editorial {
+  background-image:
+    radial-gradient(rgba(23, 61, 50, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-theme="dark"] .pattern-editorial {
+  background-image:
+    radial-gradient(rgba(214, 183, 122, 0.07) 1px, transparent 1px);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--forest);
+  color: var(--ivory);
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--forest-soft);
+}
+
+/* Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(var(--float-rot, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--float-rot, 0deg)); }
+}
+
+@keyframes floatAlt {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(8px) translateX(-4px); }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(200, 120, 69, 0.38); }
+  70% { box-shadow: 0 0 0 12px rgba(200, 120, 69, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 120, 69, 0); }
+}
+
+@keyframes shimmerBar {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll Reveal — Subtle 3D Perspective Entrance */
+.reveal {
+  opacity: 0;
+  transform: perspective(900px) translate3d(0, 20px, -16px) rotateX(3deg);
+  transition: opacity 560ms var(--ease-luxury), transform 620ms var(--ease-luxury);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg);
+}
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+
+.hero-enter {
+  animation: fadeInUp 720ms var(--ease-luxury) both;
+}
+.hero-enter-2 {
+  animation: fadeInUp 720ms 120ms var(--ease-luxury) both;
+}
+.hero-enter-3 {
+  animation: fadeInUp 720ms 240ms var(--ease-luxury) both;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
