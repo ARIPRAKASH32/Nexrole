@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Nexrole</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/public.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-page="register" data-root="../">
+  <main class="auth-split-shell">
+    <section class="auth-visual-panel">
+      <div class="d-flex justify-content-between align-items-center">
+        <a href="../index.html" class="nexrole-brand nexrole-brand--light">
+          <span class="nexrole-brand-mark"><svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M6 25V9.5C6 8.6 7.05 8.1 7.75 8.65L16 15.2L12.6 18.4L10 16.3V25H6Z" fill="#F7F5EF"/><path d="M15.4 16.6L24.2 7.8C24.8 7.2 26 7.6 26 8.5V25H22V14.8L18.1 18.7L15.4 16.6Z" fill="#D6B77A"/><circle cx="24" cy="7.5" r="2.2" fill="#C87845"/></svg></span>
+          <span>Nexrole<span class="nexrole-wordmark-dot">.</span></span>
+        </a>
+        <button type="button" class="btn-icon" data-theme-toggle style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#F7F5EF;" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+      </div>
+      <div class="my-4 auth-visual-hide-sm">
+        <div class="section-kicker" style="color:var(--gold);">Start Your Journey</div>
+        <h1 class="display-section text-white mb-3">Build a career plan you can actually <em class="editorial-italic" style="color:var(--gold);">measure</em>.</h1>
+        <ul class="list-unstyled d-grid gap-2 small mt-3 mb-4" style="color:rgba(247,245,239,0.82);">
+          <li><i class="bi bi-check2-circle me-2" style="color:var(--gold);"></i>Personalized pathway &amp; skill gap dashboard</li>
+          <li><i class="bi bi-check2-circle me-2" style="color:var(--gold);"></i>Simulated resume scanner &amp; timed quizzes</li>
+          <li><i class="bi bi-check2-circle me-2" style="color:var(--gold);"></i>Saved roadmap progress &amp; editorial portfolio</li>
+        </ul>
+        <div class="auth-preview-pill">
+          <div class="small fw-bold mb-1" style="color:var(--gold);"><i class="bi bi-stars me-1"></i> Instant Demo Access</div>
+          <div class="small" style="color:rgba(247,245,239,0.76);">Your profile, selected career, and progress are saved locally in your browser with zero setup.</div>
+        </div>
+      </div>
+      <div class="small auth-visual-hide-sm" style="color:rgba(247,245,239,0.62);">Simulated registration saved locally in your browser.</div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-form-card" style="max-width: 500px; padding: 22px 26px;">
+        <a href="../index.html" class="small text-secondary-tone d-inline-flex align-items-center gap-1 mb-2"><i class="bi bi-arrow-left"></i> Back to Home</a>
+        <h2 class="font-editorial fs-4 fw-bold mb-1">Create your account</h2>
+        <p class="small text-secondary-tone mb-3">Set up your demo learner profile and launch your dashboard.</p>
+
+        <form id="registerForm" novalidate>
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label for="regName" class="nx-label mb-1">Full name</label>
+              <input type="text" id="regName" class="nx-input py-2" placeholder="Aarav Menon">
+              <span class="nx-error-text" data-error-for="regName"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="regEmail" class="nx-label mb-1">Email address</label>
+              <input type="email" id="regEmail" class="nx-input py-2" placeholder="you@example.com">
+              <span class="nx-error-text" data-error-for="regEmail"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="regPassword" class="nx-label mb-1">Password</label>
+              <div class="nx-input-icon-right">
+                <input type="password" id="regPassword" class="nx-input py-2" placeholder="Min 8 chars">
+                <button type="button" class="nx-pw-toggle" data-pw-toggle="regPassword" aria-label="Show password"><i class="bi bi-eye"></i></button>
+              </div>
+              <div class="pw-strength-meter"><div class="pw-strength-fill" id="pwStrengthFill"></div></div>
+              <div class="text-secondary-tone" style="font-size:0.7rem;" id="pwStrengthLabel">Enter a password</div>
+              <span class="nx-error-text" data-error-for="regPassword"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="regConfirmPassword" class="nx-label mb-1">Confirm password</label>
+              <div class="nx-input-icon-right">
+                <input type="password" id="regConfirmPassword" class="nx-input py-2" placeholder="Repeat password">
+                <button type="button" class="nx-pw-toggle" data-pw-toggle="regConfirmPassword" aria-label="Show confirm password"><i class="bi bi-eye"></i></button>
+              </div>
+              <span class="nx-error-text" data-error-for="regConfirmPassword"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="regEducation" class="nx-label mb-1">Education level</label>
+              <select id="regEducation" class="nx-select py-2">
+                <option value="">Choose...</option>
+                <option value="High School / Diploma">High School / Diploma</option>
+                <option value="Undergraduate Student">Undergraduate Student</option>
+                <option value="Bachelor's Degree">Bachelor's Degree</option>
+                <option value="Master's Degree">Master's Degree</option>
+                <option value="Self-Taught / Bootcamp">Self-Taught / Bootcamp</option>
+              </select>
+              <span class="nx-error-text" data-error-for="regEducation"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="regStatus" class="nx-label mb-1">Current status</label>
+              <select id="regStatus" class="nx-select py-2">
+                <option value="">Choose...</option>
+                <option value="Student">Student</option>
+                <option value="Recent Graduate">Recent Graduate</option>
+                <option value="Job Seeker">Job Seeker</option>
+                <option value="Working Professional">Working Professional</option>
+                <option value="Career Switcher">Career Switcher</option>
+              </select>
+              <span class="nx-error-text" data-error-for="regStatus"></span>
+            </div>
+            <div class="col-12">
+              <label for="regCareer" class="nx-label mb-1">Primary career interest</label>
+              <select id="regCareer" class="nx-select py-2"></select>
+              <span class="nx-error-text" data-error-for="regCareer"></span>
+            </div>
+            <div class="col-12">
+              <label class="d-flex align-items-start gap-2 small">
+                <input type="checkbox" id="regTerms" class="form-check-input mt-1">
+                <span>I understand this is a frontend demo prototype and agree to the simulated terms.</span>
+              </label>
+              <span class="nx-error-text" data-error-for="regTerms"></span>
+            </div>
+            <div class="col-12 mt-1">
+              <button type="submit" class="btn-nx btn-nx-accent w-100">Create Demo Account <i class="bi bi-arrow-right"></i></button>
+            </div>
+          </div>
+        </form>
+
+        <p class="small text-secondary-tone text-center mt-3 mb-0">
+          Already have an account? <a href="login.html" class="fw-bold text-forest">Sign in here</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/validation.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/public.js"></script>
+</body>
+</html>
