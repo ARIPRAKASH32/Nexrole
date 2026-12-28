@@ -1,0 +1,142 @@
+/* ==========================================================================
+   NEXROLE — Responsive Adaptations (Laptop / Tablet / Mobile)
+   ========================================================================== */
+
+@media (max-width: 1399.98px) {
+  .admin-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .float-card-top-right { right: -6px; }
+  .float-card-bottom-left { left: -8px; }
+  .float-card-mid-right { right: -6px; }
+  .bento-span-7,
+  .bento-span-5,
+  .bento-span-8,
+  .bento-span-4 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hero-editorial {
+    padding: 40px 0 64px;
+  }
+  .hero-3d-stage {
+    min-height: 430px;
+    margin-top: 28px;
+  }
+  .hero-3d-tilt-wrap {
+    transform: none;
+    max-width: 100%;
+  }
+  .float-card-top-right {
+    top: -12px;
+    right: 6px;
+    width: 185px;
+    transform: rotate(1deg);
+  }
+  .float-card-bottom-left {
+    bottom: -18px;
+    left: 6px;
+    width: 205px;
+    transform: rotate(-1deg);
+  }
+  .float-card-mid-right {
+    display: none;
+  }
+
+  .auth-split-shell {
+    grid-template-columns: 1fr;
+  }
+  .auth-visual-panel {
+    padding: 28px 24px;
+  }
+  .auth-visual-panel .auth-visual-hide-sm {
+    display: none;
+  }
+
+  /* Collapsible Mobile Drawer Sidebar */
+  .app-sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+  .app-sidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+  .app-main,
+  .app-main.is-expanded {
+    margin-left: 0;
+  }
+  .app-topbar {
+    padding: 0 16px;
+  }
+  .app-content {
+    padding: 20px 16px;
+  }
+
+  .bento-span-7,
+  .bento-span-5,
+  .bento-span-8,
+  .bento-span-4,
+  .bento-span-6 {
+    grid-column: span 12;
+  }
+  .admin-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cta-forest-banner {
+    padding: 44px 28px;
+  }
+  .resume-sheet {
+    transform: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .nx-section {
+    padding: 64px 0;
+  }
+  .display-hero {
+    font-size: 2.3rem;
+  }
+  .float-card-top-right,
+  .float-card-bottom-left {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+    transform: none;
+    animation: none;
+  }
+  .hero-3d-stage {
+    flex-direction: column;
+    min-height: auto;
+  }
+  .admin-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+  .learner-hero-banner {
+    padding: 22px 20px;
+  }
+  .chart-box {
+    height: 230px;
+  }
+  .nx-toast-container {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    width: auto;
+  }
+  .step-row {
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+  }
+  .auth-form-panel {
+    padding: 32px 20px;
+  }
+  .app-topbar .topbar-hide-xs {
+    display: none !important;
+  }
+}
