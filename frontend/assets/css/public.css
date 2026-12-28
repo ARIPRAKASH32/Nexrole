@@ -587,10 +587,10 @@
 }
 .auth-visual-panel {
   background:
-    radial-gradient(ellipse 75% 65% at 85% 20%, rgba(214, 183, 122, 0.2), transparent 60%),
-    radial-gradient(ellipse 65% 60% at 15% 85%, rgba(200, 120, 69, 0.18), transparent 60%),
-    var(--forest);
-  color: #F7F5EF;
+    linear-gradient(155deg, rgba(18, 24, 29, 0.74) 0%, rgba(28, 37, 44, 0.66) 55%, rgba(18, 24, 29, 0.84) 100%),
+    url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
   padding: 32px 36px;
   display: flex;
   flex-direction: column;
@@ -617,11 +617,11 @@
   box-shadow: var(--shadow-md);
 }
 .auth-preview-pill {
-  background: rgba(247, 245, 239, 0.08);
-  border: 1px solid rgba(214, 183, 122, 0.28);
+  background: rgba(18, 24, 29, 0.68);
+  border: 1px solid rgba(200, 155, 84, 0.35);
   border-radius: 18px;
   padding: 18px 20px;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
 }
 
 .pw-strength-meter {

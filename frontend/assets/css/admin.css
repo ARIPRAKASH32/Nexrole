@@ -3,7 +3,15 @@
    ========================================================================== */
 
 .admin-sidebar {
-  background: #0D231C;
+  background: var(--forest-deep);
+}
+
+.app-content .nx-card {
+  border-radius: 18px;
+  box-shadow: var(--shadow-xs);
+}
+.app-content .nx-card:hover {
+  box-shadow: var(--shadow-sm);
 }
 
 .admin-tag {

@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    NEXROLE — Shared Navigation Chrome (Public, Learner, Admin)
    Renders clean, consistent layout shells without fetch/CORS limitations.
    ========================================================================== */
@@ -12,8 +12,8 @@
       { id: 'profile', label: 'My Profile', href: 'profile.html', icon: 'bi-person-circle' },
       { id: 'career-selection', label: 'Career Selection', href: 'career-selection.html', icon: 'bi-compass' }
     ]},
-    { group: 'AI Insights (Demo)', items: [
-      { id: 'resume-analyzer', label: 'Resume Analyzer', href: 'resume-analyzer.html', icon: 'bi-file-earmark-check' },
+    { group: 'AI Insights', items: [
+      { id: 'resume-analyzer', label: 'Profile Analyzer', href: 'resume-analyzer.html', icon: 'bi-chat-square-dots' },
       { id: 'skill-assessment', label: 'Skill Assessment', href: 'skill-assessment.html', icon: 'bi-clipboard2-pulse' },
       { id: 'skill-gap', label: 'Skill Gap Analysis', href: 'skill-gap.html', icon: 'bi-bar-chart-steps' }
     ]},
@@ -116,7 +116,7 @@
       '<h6>Workspaces</h6>' +
       '<ul class="list-unstyled d-grid gap-2 small mb-0">' +
       '<li><a href="' + root + 'learner/dashboard.html">Learner Dashboard</a></li>' +
-      '<li><a href="' + root + 'learner/resume-analyzer.html">Resume Analyzer (Demo)</a></li>' +
+      '<li><a href="' + root + 'learner/resume-analyzer.html">Profile Analyzer</a></li>' +
       '<li><a href="' + root + 'learner/roadmap.html">Learning Roadmap</a></li>' +
       '<li><a href="' + root + 'admin/dashboard.html">Admin Console</a></li>' +
       '</ul></div>' +
@@ -133,7 +133,7 @@
       '<a class="btn-icon" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14);color:#F7F5EF;" href="' + root + 'public/careers.html" aria-label="Careers"><i class="bi bi-stars"></i></a>' +
       '</div></div></div>' +
       '<div class="nx-footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">' +
-      '<div>&copy; 2026 Nexrole. Frontend prototype with simulated demo data.</div>' +
+      '<div>&copy; 2026 Nexrole. Frontend prototype with simulated data.</div>' +
       '<div class="small" style="color: rgba(247,245,239,0.58);">Crafted with Forest Luxury &amp; Modern Editorial precision.</div>' +
       '</div></div></footer>';
   }
@@ -191,7 +191,7 @@
       (isAdmin
         ? '<a href="../learner/dashboard.html" class="sidebar-nav-link"><i class="bi bi-person-workspace"></i><span class="sidebar-label">Learner View</span></a>'
         : '<a href="../admin/dashboard.html" class="sidebar-nav-link"><i class="bi bi-shield-check"></i><span class="sidebar-label">Admin View</span></a>') +
-      '<a href="../public/login.html" class="sidebar-nav-link"><i class="bi bi-box-arrow-left"></i><span class="sidebar-label">Sign Out (Demo)</span></a>' +
+      '<a href="../public/login.html" class="sidebar-nav-link"><i class="bi bi-box-arrow-left"></i><span class="sidebar-label">Sign Out</span></a>' +
       '</div>';
 
     let backdrop = document.getElementById('nxSidebarBackdrop');
@@ -224,7 +224,7 @@
       '<button type="button" class="btn-icon" id="nxSidebarToggle" aria-label="Toggle sidebar"><i class="bi bi-layout-sidebar"></i></button>' +
       '<div class="min-w-0">' +
       '<div class="fw-bold text-truncate" style="font-size:1.02rem;">' + esc(pageTitle) + '</div>' +
-      '<div class="small text-secondary-tone d-none d-md-block">' + (isAdmin ? 'Nexrole Enterprise Console · Demo Data' : 'Nexrole Workspace · Local Prototype') + '</div>' +
+      '<div class="small text-secondary-tone d-none d-md-block">' + (isAdmin ? 'Nexrole Enterprise Console · Data' : 'Nexrole Workspace · Local Prototype') + '</div>' +
       '</div></div>' +
       '<div class="d-flex align-items-center gap-2">' +
       '<div class="nx-search-wrap d-none d-xl-block" style="width:230px;">' +

@@ -4,33 +4,33 @@
    ========================================================================== */
 
 :root {
-  /* Forest Luxury Palette */
-  --ivory: #F7F5EF;
-  --forest: #173D32;
-  --forest-deep: #102B23;
-  --forest-mid: #235043;
-  --forest-soft: #315C4C;
-  --forest-tint: #E8EFEA;
-  --orange: #C87845;
-  --orange-hover: #B16535;
-  --orange-tint: #F7ECE4;
-  --gold: #D6B77A;
-  --gold-deep: #B59352;
-  --gold-tint: #F6F0E1;
-  --charcoal: #292C27;
-  --text-secondary: #77786F;
-  --text-muted: #8E8F85;
-  --soft-surface: #EEECE4;
+  /* Architectural Slate & Terracotta Palette */
+  --ivory: #FAF8F5;
+  --forest: #1C252C;
+  --forest-deep: #12181D;
+  --forest-mid: #2C3942;
+  --forest-soft: #3F5E5A;
+  --forest-tint: #EAEFF1;
+  --orange: #D96B43;
+  --orange-hover: #BF5731;
+  --orange-tint: #FCECE6;
+  --gold: #C89B54;
+  --gold-deep: #A67B38;
+  --gold-tint: #F7EFE2;
+  --charcoal: #1A1D1F;
+  --text-secondary: #63696E;
+  --text-muted: #888E93;
+  --soft-surface: #F1EDE6;
   --surface: #FFFFFF;
   --surface-elevated: #FFFFFF;
-  --border: #E5E1D7;
-  --border-strong: #D3CEC1;
-  --success: #66866B;
-  --success-tint: #EBF1EC;
-  --warning: #D2A04B;
-  --warning-tint: #F8F1E2;
-  --danger: #BD6259;
-  --danger-tint: #F6EAE8;
+  --border: #E4DFD7;
+  --border-strong: #CFC9BE;
+  --success: #3F7A5D;
+  --success-tint: #E8F2EC;
+  --warning: #C88D32;
+  --warning-tint: #F9F0E1;
+  --danger: #C24D4D;
+  --danger-tint: #FAEAEA;
 
   /* Semantic Aliases */
   --bg-page: var(--ivory);

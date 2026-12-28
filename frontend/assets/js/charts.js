@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    NEXROLE — Forest Luxury Chart.js Helpers (Theme-Aware)
    Strictly uses Forest Green, Secondary Green, Burnt Orange, Champagne Gold.
    ========================================================================== */
@@ -11,18 +11,18 @@
   function palette() {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     return {
-      forest: dark ? '#5AA085' : '#173D32',
-      forestSoft: dark ? '#79B69E' : '#315C4C',
-      orange: '#C87845',
-      gold: '#D6B77A',
-      success: '#66866B',
-      warning: '#D2A04B',
-      danger: '#BD6259',
-      text: dark ? '#A9ADA3' : '#77786F',
-      heading: dark ? '#F2EFE7' : '#292C27',
-      grid: dark ? 'rgba(214, 183, 122, 0.1)' : 'rgba(23, 61, 50, 0.08)',
-      fillForest: dark ? 'rgba(90, 160, 133, 0.18)' : 'rgba(23, 61, 50, 0.11)',
-      fillGold: dark ? 'rgba(214, 183, 122, 0.2)' : 'rgba(214, 183, 122, 0.22)'
+      forest: dark ? '#638F89' : '#1C252C',
+      forestSoft: dark ? '#82ABA5' : '#3F5E5A',
+      orange: '#D96B43',
+      gold: '#C89B54',
+      success: '#3F7A5D',
+      warning: '#C88D32',
+      danger: '#C24D4D',
+      text: dark ? '#A9ADA3' : '#63696E',
+      heading: dark ? '#F2EFE7' : '#1A1D1F',
+      grid: dark ? 'rgba(200, 155, 84, 0.1)' : 'rgba(28, 37, 44, 0.08)',
+      fillForest: dark ? 'rgba(99, 143, 137, 0.18)' : 'rgba(28, 37, 44, 0.1)',
+      fillGold: dark ? 'rgba(200, 155, 84, 0.2)' : 'rgba(200, 155, 84, 0.2)'
     };
   }
 
@@ -250,7 +250,7 @@
       return {
         type: 'bar',
         data: {
-          labels: ['Resume Analyzer', 'Skill Gap', 'Roadmap Gen.', 'Career Match', 'Challenge Hints'],
+          labels: ['Profile Analyzer', 'Skill Gap', 'Roadmap Gen.', 'Career Match', 'Challenge Hints'],
           datasets: [{
             label: 'Simulated Runs',
             data: [1480, 1210, 990, 1340, 760],

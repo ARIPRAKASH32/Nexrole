@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    NEXROLE — Public Pages Interactive Controller
    ========================================================================== */
 
@@ -187,7 +187,7 @@
     if (startBtn) {
       startBtn.addEventListener('click', function () {
         window.NexroleStorage.set('selectedCareer', career.id);
-        window.NexroleApp.showToast(career.title + ' saved as your target career path (demo).', 'success');
+        window.NexroleApp.showToast(career.title + ' saved as your target career path.', 'success');
         setTimeout(function () { window.location.href = '../learner/dashboard.html'; }, 700);
       });
     }
@@ -208,7 +208,7 @@
         emailEl.value = 'aarav.menon@example.com';
         pwEl.value = 'Nexrole@2026';
         roleEl.value = 'learner';
-        window.NexroleApp.showToast('Demo learner credentials filled.', 'info');
+        window.NexroleApp.showToast('learner credentials filled.', 'info');
       });
     }
     if (demoAdminBtn) {
@@ -216,7 +216,7 @@
         emailEl.value = 'priya.sharma@example.com';
         pwEl.value = 'AdminDemo@2026';
         roleEl.value = 'admin';
-        window.NexroleApp.showToast('Demo admin credentials filled.', 'info');
+        window.NexroleApp.showToast('admin credentials filled.', 'info');
       });
     }
 
@@ -228,10 +228,10 @@
 
       const btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
-      btn.innerHTML = '<span class="nx-spinner nx-spinner-light"></span> Signing in (demo)...';
+      btn.innerHTML = '<span class="nx-spinner nx-spinner-light"></span> Signing in...';
       const target = roleEl.value === 'admin' ? '../admin/dashboard.html' : '../learner/dashboard.html';
       setTimeout(function () {
-        window.NexroleApp.showToast('Signed in to Nexrole demo workspace.', 'success');
+        window.NexroleApp.showToast('Signed in to Nexrole workspace.', 'success');
         window.location.href = target;
       }, 650);
     });
@@ -293,7 +293,7 @@
       window.NexroleStorage.set('profile', profile);
       window.NexroleStorage.set('selectedCareer', careerSel.value);
 
-      window.NexroleApp.showToast('Demo account created! Redirecting to your workspace...', 'success');
+      window.NexroleApp.showToast('account created! Redirecting to your workspace...', 'success');
       setTimeout(function () { window.location.href = '../learner/dashboard.html'; }, 750);
     });
   }

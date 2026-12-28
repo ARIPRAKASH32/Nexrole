@@ -1,5 +1,5 @@
-/* ==========================================================================
-   NEXROLE — Centralized LocalStorage Utility & Realistic Demo Dataset
+﻿/* ==========================================================================
+   NEXROLE — Centralized LocalStorage Utility & Realistic Dataset
    Prepared for future Flask REST API replacement.
    ========================================================================== */
 
@@ -501,41 +501,41 @@
   ];
 
   const DEFAULT_PROFILE = {
-    name: 'Aarav Menon',
-    email: 'aarav.menon@example.com',
+    name: 'Karthik Subramanian',
+    email: 'karthik.subra06@gmail.com',
     role: 'Learner',
-    headline: 'Aspiring Python & Backend Engineer',
-    location: 'Bengaluru, India',
-    education: "Bachelor's in Computer Science (2026)",
+    headline: 'Final-Year CSE Student · Python & Backend',
+    location: 'Chennai, Tamil Nadu',
+    education: 'B.E. Computer Science & Engineering (2026)',
     status: 'Final-Year Student',
-    bio: 'Detail-oriented developer passionate about clean APIs, thoughtful data structures, and reliable software architecture.',
+    bio: 'Building practical backend APIs with Python and SQL. Focused on clean database design, REST services, and shipping real projects.',
     technicalSkills: ['Python', 'SQL', 'HTML/CSS', 'Git', 'REST APIs', 'JavaScript'],
-    softSkills: ['Problem Solving', 'Clear Communication', 'Structured Thinking', 'Collaboration'],
-    experience: 'Software Engineering Intern — Kaveri Labs (May–Aug 2026)',
-    certifications: 'AWS Cloud Practitioner Foundations (2026), SQL Essentials Certificate (2025)',
-    github: 'https://github.com/aarav-menon-demo',
-    linkedin: 'https://linkedin.com/in/aarav-menon-demo',
-    avatarInitials: 'AM',
+    softSkills: ['Problem Solving', 'Clear Communication', 'Team Collaboration', 'Time Management'],
+    experience: 'Backend Intern — Velan Tech Solutions, Chennai (May–Jul 2026)',
+    certifications: 'NPTEL Python for Data Science (2025), HackerRank SQL Intermediate (2026)',
+    github: 'https://github.com/karthik-subra06',
+    linkedin: 'https://linkedin.com/in/karthik-subra06',
+    avatarInitials: 'KS',
     careerInterests: ['python-developer', 'full-stack-developer']
   };
 
   const DEFAULT_PORTFOLIO_PROJECTS = [
     {
       id: 'pf-1',
-      title: 'Kaveri Expense API',
+      title: 'Hostel Mess & Expense Tracker',
       category: 'Backend',
-      summary: 'Modular REST API tracking team budgets, receipt categories, and monthly variance summaries.',
-      stack: 'Python, Flask, PostgreSQL, Pytest',
-      link: 'https://github.com/aarav-menon-demo/kaveri-expense-api',
+      summary: 'REST API built for college hostel students to split daily mess bills, track monthly dues, and export CSV summaries.',
+      stack: 'Python, Flask, SQLite, Pytest',
+      link: 'https://github.com/karthik-subra06/mess-expense-api',
       year: '2026'
     },
     {
       id: 'pf-2',
-      title: 'StudyPulse Dashboard',
+      title: 'Campus Placement Prep Portal',
       category: 'Frontend',
-      summary: 'Responsive editorial learning dashboard visualizing weekly study streaks and syllabus completion.',
+      summary: 'Responsive study tracker helping classmates organize aptitude topics, coding sheets, and company interview notes.',
       stack: 'HTML5, CSS3, Bootstrap 5, Chart.js',
-      link: 'https://github.com/aarav-menon-demo/studypulse-ui',
+      link: 'https://github.com/karthik-subra06/placement-prep-ui',
       year: '2026'
     }
   ];
@@ -543,32 +543,32 @@
   const DEFAULT_NOTIFICATIONS = [
     { id: 'n-1', category: 'Roadmap', title: 'Next milestone unlocked', body: 'You are 2 lessons away from completing the Intermediate API stage.', time: '2 hours ago', read: false, icon: 'bi-signpost-split', tone: 'gold' },
     { id: 'n-2', category: 'Assessment', title: 'Skill assessment ready', body: 'Retake Python Fundamentals to benchmark your latest SQL and OOP progress.', time: 'Yesterday', read: false, icon: 'bi-clipboard2-check', tone: 'forest' },
-    { id: 'n-3', category: 'Resume', title: 'Demo resume scan saved', body: 'Your latest simulated resume score reached 78/100 with 4 action tips.', time: '2 days ago', read: false, icon: 'bi-file-earmark-text', tone: 'orange' },
+    { id: 'n-3', category: 'Resume', title: 'resume scan saved', body: 'Your latest simulated resume score reached 78/100 with 4 action tips.', time: '2 days ago', read: false, icon: 'bi-file-earmark-text', tone: 'orange' },
     { id: 'n-4', category: 'Challenges', title: 'New challenge added', body: 'Try "API Pagination Response Helper" to sharpen backend skills.', time: '4 days ago', read: true, icon: 'bi-code-square', tone: 'success' },
     { id: 'n-5', category: 'System', title: 'Welcome to Nexrole Prototype', body: 'All progress and settings are safely stored locally inside your browser.', time: '1 week ago', read: true, icon: 'bi-stars', tone: 'neutral' }
   ];
 
   const DEFAULT_USERS = [
-    { id: 'u-101', name: 'Aarav Menon', email: 'aarav.menon@example.com', role: 'Learner', career: 'Python Developer', status: 'Active', joined: '2026-09-14', progress: 68 },
-    { id: 'u-102', name: 'Meera Nair', email: 'meera.nair@example.com', role: 'Learner', career: 'UI/UX Designer', status: 'Active', joined: '2026-09-22', progress: 84 },
-    { id: 'u-103', name: 'Daniel Brooks', email: 'daniel.brooks@example.com', role: 'Learner', career: 'Cloud Engineer', status: 'Active', joined: '2026-10-03', progress: 51 },
-    { id: 'u-104', name: 'Priya Sharma', email: 'priya.sharma@example.com', role: 'Administrator', career: 'Platform Ops', status: 'Active', joined: '2026-08-05', progress: 100 },
-    { id: 'u-105', name: 'Lucas Fernandez', email: 'lucas.f@example.com', role: 'Learner', career: 'Data Analyst', status: 'Inactive', joined: '2026-10-12', progress: 27 },
-    { id: 'u-106', name: 'Hannah Okafor', email: 'hannah.o@example.com', role: 'Learner', career: 'Cybersecurity Analyst', status: 'Active', joined: '2026-10-18', progress: 73 },
-    { id: 'u-107', name: 'Rohan Kulkarni', email: 'rohan.k@example.com', role: 'Learner', career: 'Full Stack Developer', status: 'Active', joined: '2026-10-29', progress: 62 },
-    { id: 'u-108', name: 'Sophia Chen', email: 'sophia.chen@example.com', role: 'Learner', career: 'AI/ML Engineer', status: 'Active', joined: '2026-11-04', progress: 91 },
-    { id: 'u-109', name: 'Karthik Rajan', email: 'karthik.r@example.com', role: 'Learner', career: 'DevOps Engineer', status: 'Active', joined: '2026-11-11', progress: 44 },
-    { id: 'u-110', name: 'Elena Petrova', email: 'elena.p@example.com', role: 'Administrator', career: 'Curriculum Lead', status: 'Active', joined: '2026-08-19', progress: 100 },
-    { id: 'u-111', name: 'Noah Bennett', email: 'noah.b@example.com', role: 'Learner', career: 'Python Developer', status: 'Inactive', joined: '2026-11-16', progress: 19 },
-    { id: 'u-112', name: 'Ananya Verma', email: 'ananya.v@example.com', role: 'Learner', career: 'Data Analyst', status: 'Active', joined: '2026-11-28', progress: 77 }
+    { id: 'u-101', name: 'Karthik Subramanian', email: 'karthik.subra06@gmail.com', role: 'Learner', career: 'Python Developer', status: 'Active', joined: '2026-09-14', progress: 68 },
+    { id: 'u-102', name: 'Divya Krishnan', email: 'divya.krish22@gmail.com', role: 'Learner', career: 'UI/UX Designer', status: 'Active', joined: '2026-09-22', progress: 84 },
+    { id: 'u-103', name: 'Praveen Raj', email: 'praveen.raj99@gmail.com', role: 'Learner', career: 'Cloud Engineer', status: 'Active', joined: '2026-10-03', progress: 51 },
+    { id: 'u-104', name: 'Sneha Balasubramanian', email: 'sneha.bala@nexrole.in', role: 'Administrator', career: 'Platform Ops', status: 'Active', joined: '2026-08-05', progress: 100 },
+    { id: 'u-105', name: 'Vigneshwaran M', email: 'vignesh.m04@gmail.com', role: 'Learner', career: 'Data Analyst', status: 'Inactive', joined: '2026-10-12', progress: 27 },
+    { id: 'u-106', name: 'Harini Venkatesh', email: 'harini.venkat@gmail.com', role: 'Learner', career: 'Cybersecurity Analyst', status: 'Active', joined: '2026-10-18', progress: 73 },
+    { id: 'u-107', name: 'Arjun Pandian', email: 'arjun.pandian@gmail.com', role: 'Learner', career: 'Full Stack Developer', status: 'Active', joined: '2026-10-29', progress: 62 },
+    { id: 'u-108', name: 'Keerthana S', email: 'keerthana.s21@gmail.com', role: 'Learner', career: 'AI/ML Engineer', status: 'Active', joined: '2026-11-04', progress: 91 },
+    { id: 'u-109', name: 'Sathish Kumar', email: 'sathish.kumar88@gmail.com', role: 'Learner', career: 'DevOps Engineer', status: 'Active', joined: '2026-11-11', progress: 44 },
+    { id: 'u-110', name: 'Nithya Ramesh', email: 'nithya.ramesh@nexrole.in', role: 'Administrator', career: 'Curriculum Lead', status: 'Active', joined: '2026-08-19', progress: 100 },
+    { id: 'u-111', name: 'Manoj Prabhakar', email: 'manoj.prabha@gmail.com', role: 'Learner', career: 'Python Developer', status: 'Inactive', joined: '2026-11-16', progress: 19 },
+    { id: 'u-112', name: 'Swathi Natarajan', email: 'swathi.n07@gmail.com', role: 'Learner', career: 'Data Analyst', status: 'Active', joined: '2026-11-28', progress: 77 }
   ];
 
   const DEFAULT_ACTIVITIES = [
-    { actor: 'Sophia Chen', action: 'completed the Cloud & Security Basics assessment (92%)', time: '14 mins ago', tone: 'success' },
-    { actor: 'Aarav Menon', action: 'uploaded a demo resume for Python Developer screening', time: '42 mins ago', tone: 'orange' },
-    { actor: 'Meera Nair', action: 'published 2 new projects inside her Nexrole portfolio', time: '2 hours ago', tone: 'gold' },
-    { actor: 'Ananya Verma', action: 'selected Data Analyst as her primary career pathway', time: '4 hours ago', tone: 'forest' },
-    { actor: 'Priya Sharma', action: 'updated SQL & Data Analytics resource links', time: 'Yesterday', tone: 'forest' }
+    { actor: 'Keerthana S', action: 'completed the Cloud & Security Basics assessment (92%)', time: '14 mins ago', tone: 'success' },
+    { actor: 'Karthik Subramanian', action: 'updated his Profile Analyzer career goals', time: '42 mins ago', tone: 'orange' },
+    { actor: 'Divya Krishnan', action: 'published 2 new projects inside her Nexrole portfolio', time: '2 hours ago', tone: 'gold' },
+    { actor: 'Swathi Natarajan', action: 'selected Data Analyst as her primary career pathway', time: '4 hours ago', tone: 'forest' },
+    { actor: 'Sneha Balasubramanian', action: 'updated SQL & Data Analytics resource links', time: 'Yesterday', tone: 'forest' }
   ];
 
   function safeParse(raw, fallback) {
@@ -608,7 +608,8 @@
 
   function initDefaults() {
     if (!get('theme', null)) set('theme', 'light');
-    if (!get('profile', null)) set('profile', DEFAULT_PROFILE);
+    const cachedProfile = get('profile', null);
+    if (!cachedProfile || cachedProfile.name === 'Aarav Menon') set('profile', DEFAULT_PROFILE);
     if (!get('selectedCareer', null)) set('selectedCareer', 'python-developer');
     if (!get('roadmapDone', null)) set('roadmapDone', ['rm-1', 'rm-2', 'rm-3', 'rm-4', 'rm-5']);
     if (!get('savedProjects', null)) set('savedProjects', ['proj-1', 'proj-3']);
@@ -630,7 +631,8 @@
         showActivity: true
       });
     }
-    if (!get('adminUsers', null)) set('adminUsers', DEFAULT_USERS);
+    const cachedUsers = get('adminUsers', null);
+    if (!cachedUsers || (cachedUsers[0] && cachedUsers[0].name === 'Aarav Menon')) set('adminUsers', DEFAULT_USERS);
     const cachedCareers = get('adminCareers', null);
     if (!cachedCareers) {
       set('adminCareers', DEFAULT_CAREERS);

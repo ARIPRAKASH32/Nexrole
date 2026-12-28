@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    NEXROLE — Admin Enterprise Console Controller (All 5 Pages)
    CRUD operations persist locally in NexroleStorage.
    ========================================================================== */
@@ -61,7 +61,7 @@
           .concat(users.map(function (u) { return [u.name, u.email, u.role, u.career, u.status, u.joined, u.progress + '%'].join(','); }))
           .join('\n');
         window.NexroleApp.downloadTextFile('nexrole-demo-users-report.csv', csv, 'text/csv');
-        window.NexroleApp.showToast('Demo analytics report exported as CSV.', 'success');
+        window.NexroleApp.showToast('analytics report exported as CSV.', 'success');
       });
     }
   }
@@ -175,7 +175,7 @@
         const id = dlBtn.getAttribute('data-u-del');
         window.NexroleApp.confirmAction({
           title: 'Delete User',
-          message: 'Remove this demo user record?',
+          message: 'Remove this user record?',
           confirmLabel: 'Delete',
           onConfirm: function () {
             S.set('adminUsers', users.filter(function (u) { return u.id !== id; }));
@@ -268,7 +268,7 @@
         const id = dl.getAttribute('data-c-del');
         window.NexroleApp.confirmAction({
           title: 'Delete Career',
-          message: 'Remove this career pathway from demo records?',
+          message: 'Remove this career pathway from records?',
           confirmLabel: 'Delete',
           onConfirm: function () {
             S.set('adminCareers', list.filter(function (x) { return x.id !== id; }));
@@ -382,7 +382,7 @@
         const id = dl.getAttribute('data-sk-del');
         window.NexroleApp.confirmAction({
           title: 'Delete Skill',
-          message: 'Remove this skill from demo records?',
+          message: 'Remove this skill from records?',
           confirmLabel: 'Delete',
           onConfirm: function () {
             S.set('adminSkills', list.filter(function (x) { return x.id !== id; }));
@@ -511,7 +511,7 @@
         const id = dl.getAttribute('data-a-del');
         window.NexroleApp.confirmAction({
           title: 'Delete Assessment',
-          message: 'Remove this assessment from demo catalog?',
+          message: 'Remove this assessment from catalog?',
           confirmLabel: 'Delete',
           onConfirm: function () {
             S.set('adminAssessments', list.filter(function (x) { return x.id !== id; }));

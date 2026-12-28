@@ -5,7 +5,9 @@
 .app-shell {
   display: flex;
   min-height: 100vh;
-  background: var(--bg-page);
+  background-color: var(--bg-page);
+  background-image: radial-gradient(rgba(28, 37, 44, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Sidebar */
@@ -171,7 +173,7 @@
 }
 
 .app-content {
-  padding: 20px 24px;
+  padding: 24px 28px;
   flex: 1;
 }
 
@@ -187,22 +189,25 @@
   display: block;
 }
 
-/* Welcome Editorial Banner — Clean Human-Crafted Header */
+/* Welcome Editorial Banner — Matching Public Editorial Cards */
 .learner-hero-banner {
-  background: var(--bg-card);
-  color: var(--text-primary);
-  border-radius: 14px;
-  padding: 20px 24px;
-  border: 1px solid var(--border);
-  box-shadow: none;
+  background:
+    radial-gradient(ellipse 60% 100% at 92% 15%, rgba(200, 155, 84, 0.16), transparent 60%),
+    radial-gradient(ellipse 50% 80% at 10% 90%, rgba(217, 107, 67, 0.12), transparent 60%),
+    var(--forest);
+  color: #FAF8F5;
+  border-radius: 20px;
+  padding: 24px 28px;
+  border: 1px solid rgba(200, 155, 84, 0.25);
+  box-shadow: var(--shadow-md);
 }
 .learner-hero-banner h1,
 .learner-hero-banner .text-white {
-  color: var(--text-primary) !important;
+  color: #FAF8F5 !important;
 }
 .learner-hero-banner p,
 .learner-hero-banner .small {
-  color: var(--text-secondary) !important;
+  color: rgba(250, 248, 245, 0.8) !important;
 }
 
 /* KPI Metric Card — Matching Forest Luxury Stat-Tile Style */

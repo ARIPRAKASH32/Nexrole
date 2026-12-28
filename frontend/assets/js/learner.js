@@ -1,6 +1,6 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    NEXROLE — Learner Workspace Interactive Controller (All 13 Pages)
-   Uses centralized NexroleStorage for persistence. Clearly labels demo AI.
+   Uses centralized NexroleStorage for persistence. Clearly labels AI.
    ========================================================================== */
 
 (function (window) {
@@ -221,106 +221,86 @@
   }
 
   function initResumeAnalyzer() {
-    const dropzone = document.getElementById('resumeDropzone');
-    if (!dropzone) return;
-    const fileInput = document.getElementById('resumeFileInput');
-    const fileInfo = document.getElementById('resumeFileInfo');
-    const analyzeBtn = document.getElementById('analyzeResumeBtn');
-    const resultBox = document.getElementById('resumeResultPanel');
-    const dlBtn = document.getElementById('downloadResumeReportBtn');
-    let selectedFile = null;
+    const feed = document.getElementById('profileChatFeed');
+    if (!feed) return;
+    const form = document.getElementById('profileChatForm');
+    const input = document.getElementById('profileChatInput');
+    const clearBtn = document.getElementById('clearProfileChatBtn');
+    const chips = document.getElementById('profileChatChips');
 
-    function showFile(file) {
-      const valid = /\.(pdf|docx|doc)$/i.test(file.name);
-      if (!valid) {
-        window.NexroleApp.showToast('Please select a PDF or DOCX resume file.', 'warning');
-        return;
-      }
-      selectedFile = file;
-      const kb = (file.size / 1024).toFixed(1);
-      fileInfo.classList.remove('d-none');
-      fileInfo.innerHTML =
-        '<div class="d-flex align-items-center justify-content-between gap-3 p-3 rounded-3 bg-soft border">' +
-        '<div class="d-flex align-items-center gap-3 min-w-0">' +
-        '<i class="bi bi-file-earmark-pdf fs-3 text-orange"></i>' +
-        '<div class="min-w-0"><div class="fw-bold small text-truncate">' + esc(file.name) + '</div>' +
-        '<div class="text-secondary-tone" style="font-size:0.76rem;">' + kb + ' KB · Ready for simulated demo scan</div></div></div>' +
-        '<button type="button" class="btn-icon" id="clearResumeFile" aria-label="Remove file"><i class="bi bi-x-lg"></i></button></div>';
-      analyzeBtn.disabled = false;
-      document.getElementById('clearResumeFile').addEventListener('click', function () {
-        selectedFile = null;
-        fileInput.value = '';
-        fileInfo.classList.add('d-none');
-        analyzeBtn.disabled = true;
-      });
+    function appendMsg(role, html) {
+      const isUser = role === 'user';
+      const wrap = document.createElement('div');
+      wrap.className = 'd-flex ' + (isUser ? 'justify-content-end' : 'justify-content-start');
+      wrap.innerHTML =
+        '<div class="p-3 rounded-4 small" style="max-width:78%;' +
+        (isUser
+          ? 'background:var(--forest);color:#F7F5EF;border-bottom-right-radius:4px;'
+          : 'background:var(--bg-card);border:1px solid var(--border);color:var(--text-primary);border-bottom-left-radius:4px;') +
+        '">' + html + '</div>';
+      feed.appendChild(wrap);
+      feed.scrollTop = feed.scrollHeight;
     }
 
-    dropzone.addEventListener('click', function () { fileInput.click(); });
-    fileInput.addEventListener('change', function () { if (fileInput.files[0]) showFile(fileInput.files[0]); });
-    ['dragenter', 'dragover'].forEach(function (ev) {
-      dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.add('is-dragover'); });
-    });
-    ['dragleave', 'drop'].forEach(function (ev) {
-      dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove('is-dragover'); });
-    });
-    dropzone.addEventListener('drop', function (e) {
-      if (e.dataTransfer.files[0]) showFile(e.dataTransfer.files[0]);
-    });
-
-    function runDemoAnalysis(fileName) {
+    function buildDemoReply(text) {
+      const t = text.toLowerCase();
       const career = S.getCareerById(S.getSelectedCareer());
-      const score = 78;
-      const extracted = career.skills.slice(0, 5);
-      const missing = career.skills.slice(5);
-      document.getElementById('resumeScoreDial').style.setProperty('--score-pct', score + '%');
-      document.getElementById('resumeScoreValue').textContent = score;
-      document.getElementById('resumeTargetRole').textContent = career.title;
-      document.getElementById('resumeExtractedSkills').innerHTML = extracted.map(function (s) { return '<span class="nx-badge nx-badge-success">' + esc(s) + '</span>'; }).join('');
-      document.getElementById('resumeMissingSkills').innerHTML = (missing.length ? missing : ['System Design']).map(function (s) { return '<span class="nx-badge nx-badge-orange">' + esc(s) + '</span>'; }).join('');
-      document.getElementById('resumeFileLabel').textContent = fileName;
-      resultBox.classList.remove('d-none');
+      let role = career.title;
+      if (t.indexOf('full stack') !== -1 || t.indexOf('frontend') !== -1 || t.indexOf('javascript') !== -1) role = 'Full Stack Developer';
+      else if (t.indexOf('data') !== -1 || t.indexOf('excel') !== -1 || t.indexOf('analyst') !== -1) role = 'Data Analyst';
+      else if (t.indexOf('cloud') !== -1 || t.indexOf('aws') !== -1 || t.indexOf('devops') !== -1) role = 'Cloud Engineer';
+      else if (t.indexOf('security') !== -1 || t.indexOf('cyber') !== -1) role = 'Cybersecurity Analyst';
+      else if (t.indexOf('design') !== -1 || t.indexOf('figma') !== -1 || t.indexOf('ui') !== -1) role = 'UI/UX Designer';
+
+      const found = ['python', 'sql', 'html', 'css', 'javascript', 'git', 'excel', 'docker', 'aws', 'figma', 'flask', 'react']
+        .filter(function (k) { return t.indexOf(k) !== -1; });
+      const strengths = found.length ? found.map(function (s) { return s.toUpperCase(); }).join(', ') : 'Clear motivation & learning mindset';
+
+      return (
+        '<div class="fw-bold text-forest mb-2"><i class="bi bi-stars text-orange me-1"></i> Profile Analysis — Target: ' + esc(role) + '</div>' +
+        '<div class="mb-2"><strong>1. Detected Strengths:</strong> ' + esc(strengths) + '</div>' +
+        '<div class="mb-2"><strong>2. What to Improve:</strong>' +
+        '<ul class="mb-1 ps-3 mt-1">' +
+        '<li>Build 2 measurable projects with live links and clean documentation.</li>' +
+        '<li>Practice automated testing, Git branching, and system fundamentals.</li>' +
+        '<li>Take a timed <a href="skill-assessment.html" class="fw-bold text-orange">Skill Assessment</a> to benchmark your score.</li>' +
+        '</ul></div>' +
+        '<div class="mb-2"><strong>3. Suggested Roadmap:</strong>' +
+        '<ol class="mb-1 ps-3 mt-1">' +
+        '<li><strong>Weeks 1–3:</strong> Core syntax, Git workflows &amp; SQL/data modeling.</li>' +
+        '<li><strong>Weeks 4–7:</strong> Build 1–2 role-aligned projects &amp; add to <a href="portfolio.html" class="fw-bold text-forest">My Portfolio</a>.</li>' +
+        '<li><strong>Weeks 8–10:</strong> Solve coding challenges &amp; close gaps via <a href="roadmap.html" class="fw-bold text-forest">Learning Roadmap</a>.</li>' +
+        '</ol></div>'
+      );
     }
 
-    analyzeBtn.addEventListener('click', function () {
-      const label = selectedFile ? selectedFile.name : 'Sample_Resume_Demo.pdf';
-      analyzeBtn.disabled = true;
-      analyzeBtn.innerHTML = '<span class="nx-spinner nx-spinner-light"></span> Running simulated scan...';
+    function resetChat() {
+      feed.innerHTML = '';
+      appendMsg('bot', '<strong>Welcome to Nexrole Profile Analyzer!</strong><br>Share your current skills, education, projects, and target role. I will highlight what to improve and outline a practical roadmap (simulated demo).');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const val = input.value.trim();
+      if (!val) return;
+      appendMsg('user', esc(val));
+      input.value = '';
       setTimeout(function () {
-        runDemoAnalysis(label);
-        analyzeBtn.disabled = false;
-        analyzeBtn.innerHTML = '<i class="bi bi-sparkles"></i> Analyze Resume (Demo)';
-        window.NexroleApp.showToast('Simulated demo analysis completed.', 'success');
-      }, 850);
+        appendMsg('bot', buildDemoReply(val));
+      }, 350);
     });
 
-    const sampleBtn = document.getElementById('useSampleResumeBtn');
-    if (sampleBtn) {
-      sampleBtn.addEventListener('click', function () {
-        runDemoAnalysis('Aarav_Menon_Sample_CV.pdf');
-        window.NexroleApp.showToast('Loaded sample resume demo result.', 'info');
+    if (chips) {
+      chips.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-chat-prompt]');
+        if (!btn) return;
+        input.value = btn.getAttribute('data-chat-prompt');
+        form.dispatchEvent(new Event('submit'));
       });
     }
 
-    if (dlBtn) {
-      dlBtn.addEventListener('click', function () {
-        const career = S.getCareerById(S.getSelectedCareer());
-        const report = [
-          'NEXROLE — SIMULATED RESUME ANALYSIS REPORT (DEMO)',
-          '==================================================',
-          'Note: This is a frontend prototype report using sample logic.',
-          'Target Career: ' + career.title,
-          'Demo Score: 78 / 100',
-          'Matched Skills: ' + career.skills.slice(0, 5).join(', '),
-          'Suggested Additions: ' + (career.skills.slice(5).join(', ') || 'System Design'),
-          'Recommendations:',
-          '- Quantify project impact with clear numbers and outcomes.',
-          '- Place core technical skills near the top summary.',
-          '- Include GitHub links to 2–3 deployed portfolio builds.'
-        ].join('\n');
-        window.NexroleApp.downloadTextFile('nexrole-demo-resume-report.txt', report);
-        window.NexroleApp.showToast('Demo report downloaded.', 'success');
-      });
-    }
+    if (clearBtn) clearBtn.addEventListener('click', resetChat);
+    resetChat();
   }
 
   function initSkillAssessment() {
@@ -342,7 +322,7 @@
           '<span class="nx-badge nx-badge-forest">' + esc(a.category) + '</span>' +
           '<span class="nx-badge nx-badge-gold">' + esc(a.difficulty) + '</span></div>' +
           '<h5 class="fw-bold mb-2">' + esc(a.title) + '</h5>' +
-          '<p class="small text-secondary-tone mb-4">' + a.questions.length + ' multiple-choice questions · ' + Math.round(a.durationSec / 60) + ' min timer · Instant demo scoring.</p>' +
+          '<p class="small text-secondary-tone mb-4">' + a.questions.length + ' multiple-choice questions · ' + Math.round(a.durationSec / 60) + ' min timer · Instant scoring.</p>' +
           '<button type="button" class="btn-nx btn-nx-primary btn-nx-sm mt-auto align-self-start" data-start-asmt="' + esc(a.id) + '">Start Assessment <i class="bi bi-arrow-right"></i></button>' +
           '</div></div>'
         );
@@ -788,7 +768,7 @@
         const id = delBtn.getAttribute('data-del-pf');
         window.NexroleApp.confirmAction({
           title: 'Delete Project',
-          message: 'Remove this project from your demo portfolio?',
+          message: 'Remove this project from your portfolio?',
           confirmLabel: 'Delete',
           onConfirm: function () {
             S.set('portfolioProjects', S.get('portfolioProjects', []).filter(function (x) { return x.id !== id; }));
@@ -831,7 +811,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).catch(function () {});
       }
-      window.NexroleApp.showToast('Demo link copied: ' + url, 'success');
+      window.NexroleApp.showToast('link copied: ' + url, 'success');
     });
 
     render();
@@ -951,19 +931,19 @@
     });
     document.getElementById('resetDemoDataBtn').addEventListener('click', function () {
       window.NexroleApp.confirmAction({
-        title: 'Reset Demo Workspace?',
+        title: 'Reset Workspace?',
         message: 'This clears local edits and restores default Nexrole sample data.',
         confirmLabel: 'Reset Data',
         onConfirm: function () {
           S.resetAll();
-          window.NexroleApp.showToast('Demo data restored. Reloading...', 'success');
+          window.NexroleApp.showToast('data restored. Reloading...', 'success');
           setTimeout(function () { window.location.reload(); }, 600);
         }
       });
     });
     document.getElementById('deleteAccountBtn').addEventListener('click', function () {
       window.NexroleApp.confirmAction({
-        title: 'Delete Demo Account?',
+        title: 'Delete Account?',
         message: 'This simulated action clears your local Nexrole state and returns you to the public site.',
         confirmLabel: 'Delete Account',
         onConfirm: function () {
