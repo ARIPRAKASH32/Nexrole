@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Nexrole</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/learner.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-layout="admin" data-page="dashboard" data-title="Admin Dashboard" data-root="../">
+  <div class="app-shell">
+    <aside id="nxAppSidebar"></aside>
+    <div class="app-main">
+      <header id="nxAppTopbar"></header>
+      <main class="app-content">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <span class="demo-pill mb-2"><i class="bi bi-shield-lock"></i> Enterprise Admin Overview · Demo Telemetry</span>
+            <h1 class="font-editorial fs-3 mb-0">Platform Performance &amp; Reports</h1>
+          </div>
+          <button type="button" id="admExportReportBtn" class="btn-nx btn-nx-primary btn-nx-sm"><i class="bi bi-download"></i> Export CSV Report</button>
+        </div>
+
+        <!-- 5 KPI Strip -->
+        <section class="admin-kpi-strip mb-4">
+          <div class="admin-kpi-tile">
+            <div class="small text-secondary-tone fw-semibold">Total Users</div>
+            <div class="font-editorial fs-2 fw-bold my-1" id="admTotalUsers">4,824</div>
+            <span class="admin-trend-pill" style="background:var(--success-tint);color:var(--success);"><i class="bi bi-arrow-up-right"></i> +12.4%</span>
+          </div>
+          <div class="admin-kpi-tile">
+            <div class="small text-secondary-tone fw-semibold">Active Learners</div>
+            <div class="font-editorial fs-2 fw-bold my-1" id="admActiveLearners">3,296</div>
+            <span class="admin-trend-pill" style="background:var(--success-tint);color:var(--success);"><i class="bi bi-arrow-up-right"></i> +8.1%</span>
+          </div>
+          <div class="admin-kpi-tile">
+            <div class="small text-secondary-tone fw-semibold">Registered Careers</div>
+            <div class="font-editorial fs-2 fw-bold my-1" id="admCareers">8</div>
+            <span class="admin-trend-pill" style="background:var(--gold-tint);color:var(--gold-deep);">All Active</span>
+          </div>
+          <div class="admin-kpi-tile">
+            <div class="small text-secondary-tone fw-semibold">Available Skills</div>
+            <div class="font-editorial fs-2 fw-bold my-1" id="admSkills">22</div>
+            <span class="admin-trend-pill" style="background:var(--orange-tint);color:var(--orange);">Mapped</span>
+          </div>
+          <div class="admin-kpi-tile">
+            <div class="small text-secondary-tone fw-semibold">Total Assessments</div>
+            <div class="font-editorial fs-2 fw-bold my-1" id="admAssessments">18</div>
+            <span class="admin-trend-pill" style="background:var(--forest-tint);color:var(--forest);">Demo Bank</span>
+          </div>
+        </section>
+
+        <!-- Charts Row 1 -->
+        <section class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="nx-card h-100">
+              <h2 class="h6 fw-bold mb-1">User Registration Growth (2026)</h2>
+              <div class="small text-secondary-tone mb-3">Illustrative monthly sign-ups</div>
+              <div class="chart-box"><canvas id="admRegChart"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="nx-card h-100">
+              <h2 class="h6 fw-bold mb-1">Career Popularity</h2>
+              <div class="small text-secondary-tone mb-3">Share of selected target roles</div>
+              <div class="chart-box"><canvas id="admCareerChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Row 2 (Reports & AI Usage) -->
+        <section class="row g-4 mb-4">
+          <div class="col-lg-6">
+            <div class="nx-card h-100">
+              <h2 class="h6 fw-bold mb-1">Learner Engagement</h2>
+              <div class="small text-secondary-tone mb-3">Assessments vs active roadmaps (demo)</div>
+              <div class="chart-box-sm"><canvas id="admEngChart"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="nx-card h-100">
+              <h2 class="h6 fw-bold mb-1">AI Feature Usage Summary (Simulated)</h2>
+              <div class="small text-secondary-tone mb-3">Sample runs across prototype insights modules</div>
+              <div class="chart-box-sm"><canvas id="admAiUsageChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Users & Activity -->
+        <section class="row g-4">
+          <div class="col-lg-7">
+            <div class="nx-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 fw-bold mb-0">Recent Registrations</h2>
+                <a href="users.html" class="small fw-bold text-orange">Manage Users →</a>
+              </div>
+              <div class="nx-table-wrap">
+                <table class="nx-table">
+                  <thead><tr><th>User</th><th>Career Path</th><th>Status</th><th>Joined</th></tr></thead>
+                  <tbody id="admRecentUsersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="nx-card h-100">
+              <h2 class="h6 fw-bold mb-3">Platform Activity Log</h2>
+              <div id="admActivityFeed"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/validation.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
