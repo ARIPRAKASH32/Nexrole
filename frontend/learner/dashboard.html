@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learner Dashboard — Nexrole</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/learner.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-layout="learner" data-page="dashboard" data-title="Dashboard" data-root="../">
+  <div class="app-shell">
+    <aside id="nxAppSidebar"></aside>
+    <div class="app-main">
+      <header id="nxAppTopbar"></header>
+      <main class="app-content">
+        <!-- Welcome Banner -->
+        <section class="learner-hero-banner mb-4">
+          <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+              <div class="small text-uppercase fw-bold mb-1" style="color:var(--gold);letter-spacing:0.12em;font-size:0.68rem;">Personalized Learner Studio</div>
+              <h1 class="font-editorial fs-2 text-white mb-2">Welcome back, <span id="dashWelcomeName">Aarav</span>.</h1>
+              <p class="small mb-0" style="color:rgba(247,245,239,0.82);">Active target pathway: <strong class="text-white" id="dashSelectedCareer">Python Developer</strong> · Stay consistent with 3 focused sessions this week.</p>
+            </div>
+            <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+              <a href="resume-analyzer.html" class="btn-nx btn-nx-accent btn-nx-sm"><i class="bi bi-file-earmark-check"></i> Analyze Resume</a>
+              <a href="roadmap.html" class="btn-nx btn-nx-light btn-nx-sm"><i class="bi bi-signpost-split"></i> Open Roadmap</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI Row -->
+        <section class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="kpi-icon" style="background:var(--forest-tint);color:var(--forest);"><i class="bi bi-person-check"></i></span>
+                <span class="nx-badge nx-badge-forest">Profile</span>
+              </div>
+              <div class="kpi-value" id="kpiProfilePct">82%</div>
+              <div class="kpi-label mb-2">Profile Completion</div>
+              <div class="nx-progress"><div class="nx-progress-bar" id="dashProfileBar" style="width:82%;"></div></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="kpi-icon" style="background:var(--gold-tint);color:var(--gold-deep);"><i class="bi bi-clipboard2-pulse"></i></span>
+                <span class="nx-badge nx-badge-gold">Demo Score</span>
+              </div>
+              <div class="kpi-value" id="kpiSkillScore">70/100</div>
+              <div class="kpi-label">Overall Skill Score</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="kpi-icon" style="background:var(--orange-tint);color:var(--orange);"><i class="bi bi-signpost-split"></i></span>
+                <span class="nx-badge nx-badge-orange">Active</span>
+              </div>
+              <div class="kpi-value" id="kpiRoadmapPct">42%</div>
+              <div class="kpi-label mb-2">Learning Roadmap</div>
+              <div class="nx-progress"><div class="nx-progress-bar bar-orange" id="dashRoadmapBar" style="width:42%;"></div></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="kpi-icon" style="background:var(--success-tint);color:var(--success);"><i class="bi bi-code-square"></i></span>
+                <span class="nx-badge nx-badge-success">Streak</span>
+              </div>
+              <div class="kpi-value" id="kpiSolvedCount">2 solved</div>
+              <div class="kpi-label">Challenges · 14-day streak</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="nx-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <h2 class="h6 fw-bold mb-0">Weekly Learning Activity</h2>
+                  <div class="small text-secondary-tone">Simulated study hours logged across the week</div>
+                </div>
+                <span class="nx-badge nx-badge-gold">17.4 hrs</span>
+              </div>
+              <div class="chart-box"><canvas id="dashWeeklyChart"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="nx-card h-100">
+              <h2 class="h6 fw-bold mb-1">Skill Distribution</h2>
+              <div class="small text-secondary-tone mb-3">Current focus mix (demo)</div>
+              <div class="chart-box"><canvas id="dashSkillDistChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Grid -->
+        <section class="row g-4">
+          <div class="col-lg-7">
+            <div class="nx-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 fw-bold mb-0">Recent Activity</h2>
+                <a href="notifications.html" class="small fw-bold text-orange">View all →</a>
+              </div>
+              <div id="dashRecentActivities"></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="nx-card h-100">
+              <h2 class="h6 fw-bold mb-3">Recommended Next Actions</h2>
+              <div class="d-grid gap-2 mb-4">
+                <a href="skill-assessment.html" class="p-3 rounded-3 bg-soft d-flex justify-content-between align-items-center border">
+                  <div><div class="fw-semibold small">Retake Python Fundamentals</div><div class="text-secondary-tone" style="font-size:0.75rem;">5 questions · 7 min</div></div>
+                  <i class="bi bi-arrow-right text-forest"></i>
+                </a>
+                <a href="skill-gap.html" class="p-3 rounded-3 bg-soft d-flex justify-content-between align-items-center border">
+                  <div><div class="fw-semibold small">Inspect Skill Gap Report</div><div class="text-secondary-tone" style="font-size:0.75rem;">Benchmark vs target role</div></div>
+                  <i class="bi bi-arrow-right text-forest"></i>
+                </a>
+                <a href="portfolio.html" class="p-3 rounded-3 bg-soft d-flex justify-content-between align-items-center border">
+                  <div><div class="fw-semibold small">Add Capstone Project</div><div class="text-secondary-tone" style="font-size:0.75rem;">Strengthen recruiter proof</div></div>
+                  <i class="bi bi-arrow-right text-forest"></i>
+                </a>
+              </div>
+              <div class="small fw-bold text-uppercase text-secondary-tone mb-2" style="font-size:0.68rem;letter-spacing:0.08em;">Recent Achievements</div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="nx-badge nx-badge-gold"><i class="bi bi-award"></i> First Assessment</span>
+                <span class="nx-badge nx-badge-forest"><i class="bi bi-fire"></i> 14-Day Streak</span>
+                <span class="nx-badge nx-badge-success"><i class="bi bi-bookmark-check"></i> Roadmap Starter</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/validation.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/learner.js"></script>
+</body>
+</html>
