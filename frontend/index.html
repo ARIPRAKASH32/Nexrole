@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexrole — Navigate Your Skills. Discover Your Future.</title>
+  <meta name="description" content="Nexrole is an editorial AI-powered career development platform prototype for discovering paths, assessing skills, closing gaps, and building portfolios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/public.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-layout="public" data-page="home" data-root="">
+  <div id="nxPublicHeader"></div>
+
+  <main>
+    <!-- Split-Screen Editorial Hero -->
+    <section class="hero-editorial">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="hero-eyebrow hero-enter">
+              <span class="hero-eyebrow-dot"></span>
+              <span>AI-Powered Career Development · Interactive Prototype</span>
+            </div>
+            <h1 class="display-hero hero-enter-2 mb-4">
+              Navigate Your Skills.<br>
+              <em class="text-orange">Discover</em> Your Future.
+            </h1>
+            <p class="lead-copy hero-enter-2 mb-4" style="max-width: 520px;">
+              A calm, unified workspace where ambitious students and job seekers map target careers, uncover real skill gaps, follow structured roadmaps, practice coding, and showcase polished portfolios.
+            </p>
+            <div class="d-flex flex-wrap gap-3 hero-enter-3">
+              <a href="public/register.html" class="btn-nx btn-nx-accent btn-nx-lg">
+                Get Started <i class="bi bi-arrow-right"></i>
+              </a>
+              <a href="public/careers.html" class="btn-nx btn-nx-outline btn-nx-lg">
+                Explore Careers
+              </a>
+            </div>
+            <div class="hero-trust-strip hero-enter-3">
+              <div class="hero-avatar-stack" aria-hidden="true">
+                <span class="mini-av" style="background:#173D32;">AM</span>
+                <span class="mini-av" style="background:#C87845;">MN</span>
+                <span class="mini-av" style="background:#315C4C;">SC</span>
+                <span class="mini-av" style="background:#B59352;">RK</span>
+              </div>
+              <div class="small">
+                <div class="fw-bold">Built for modern career clarity</div>
+                <div class="text-secondary-tone">8 core career tracks · 25 unified views · Zero clutter</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-3d-stage" data-tilt-stage>
+              <div class="hero-organic-orb hero-orb-1"></div>
+              <div class="hero-organic-orb hero-orb-2"></div>
+
+              <div class="hero-3d-tilt-wrap" data-tilt-card>
+                <!-- Primary Floating 3D Career Dashboard Mockup -->
+                <div class="hero-main-board">
+                  <div class="hero-board-header">
+                    <div>
+                      <div class="small text-uppercase" style="color:var(--gold);letter-spacing:0.12em;font-size:0.64rem;font-weight:700;">Nexrole Readiness Brief</div>
+                      <div class="fw-bold mt-1">Python Developer Pathway</div>
+                    </div>
+                    <span class="nx-badge" style="background:rgba(214,183,122,0.16);color:#D6B77A;border-color:rgba(214,183,122,0.35);">Demo Snapshot</span>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-4 mb-4">
+                    <div class="hero-score-ring">
+                      <div class="hero-score-ring-inner">
+                        <span class="fw-bold fs-4 text-white">82%</span>
+                        <span style="font-size:0.62rem;color:var(--gold);letter-spacing:0.06em;">READY</span>
+                      </div>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div class="d-flex justify-content-between small mb-1" style="color:rgba(247,245,239,0.82);">
+                        <span>Core Python &amp; SQL</span><span class="fw-bold">88%</span>
+                      </div>
+                      <div class="progress mb-3" style="height:6px;background:rgba(247,245,239,0.14);">
+                        <div class="progress-bar" style="width:88%;background:var(--gold);"></div>
+                      </div>
+                      <div class="d-flex justify-content-between small mb-1" style="color:rgba(247,245,239,0.82);">
+                        <span>REST APIs &amp; Docker</span><span class="fw-bold">64%</span>
+                      </div>
+                      <div class="progress" style="height:6px;background:rgba(247,245,239,0.14);">
+                        <div class="progress-bar" style="width:64%;background:var(--orange);"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex justify-content-between align-items-end mb-1">
+                    <span class="small" style="color:rgba(247,245,239,0.72);">Weekly Focus Velocity</span>
+                    <span class="small fw-bold" style="color:var(--gold);">17.4 hrs logged</span>
+                  </div>
+                  <div class="hero-mini-bars" aria-hidden="true">
+                    <span class="bar is-green" style="height:44%;"></span>
+                    <span class="bar is-green" style="height:62%;"></span>
+                    <span class="bar" style="height:38%;"></span>
+                    <span class="bar is-accent" style="height:82%;"></span>
+                    <span class="bar is-green" style="height:68%;"></span>
+                    <span class="bar is-accent" style="height:96%;"></span>
+                    <span class="bar" style="height:56%;"></span>
+                  </div>
+                </div>
+
+                <!-- Floating Card Top Right -->
+                <div class="float-card float-card-top-right">
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="rounded-2 p-1 px-2" style="background:var(--success-tint);color:var(--success);"><i class="bi bi-check2-circle"></i></span>
+                    <span class="small fw-bold">Resume Match</span>
+                  </div>
+                  <div class="font-editorial fs-4 fw-bold text-forest lh-1">78 / 100</div>
+                  <div class="text-secondary-tone mt-1" style="font-size:0.72rem;">5 skills matched · simulated</div>
+                </div>
+
+                <!-- Floating Card Bottom Left -->
+                <div class="float-card float-card-bottom-left">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="rounded-2 p-1 px-2" style="background:var(--gold-tint);color:var(--gold-deep);"><i class="bi bi-signpost-split"></i></span>
+                    <div>
+                      <div class="small fw-bold lh-sm">Next Milestone</div>
+                      <div class="text-secondary-tone" style="font-size:0.72rem;">Flask API Blueprint</div>
+                    </div>
+                  </div>
+                  <div class="nx-progress"><div class="nx-progress-bar bar-orange" style="width:72%;"></div></div>
+                </div>
+
+                <!-- Floating Badge Mid Right -->
+                <div class="float-card float-card-mid-right d-flex align-items-center gap-2">
+                  <i class="bi bi-fire"></i>
+                  <span class="small fw-bold">14-Day Streak</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Statistics Ribbon -->
+    <section class="stats-ribbon" aria-label="Platform highlights">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-6 col-lg-3">
+            <div class="stat-tile">
+              <span class="stat-tile-icon"><i class="bi bi-compass"></i></span>
+              <div>
+                <div class="stat-figure" data-count-to="8" data-count-suffix="+">8+</div>
+                <div class="stat-caption">Tech &amp; Design Career Paths</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-tile">
+              <span class="stat-tile-icon"><i class="bi bi-stars"></i></span>
+              <div>
+                <div class="stat-figure" data-count-to="22" data-count-suffix="+">22+</div>
+                <div class="stat-caption">Mapped Core &amp; Role Skills</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-tile">
+              <span class="stat-tile-icon"><i class="bi bi-signpost-split"></i></span>
+              <div>
+                <div class="stat-figure" data-count-to="120" data-count-suffix="+">120+</div>
+                <div class="stat-caption">Roadmap Lessons &amp; Labs</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-tile">
+              <span class="stat-tile-icon"><i class="bi bi-award"></i></span>
+              <div>
+                <div class="stat-figure" data-count-to="94" data-count-suffix="%">94%</div>
+                <div class="stat-caption">Learner Clarity Rating (Demo)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetrical Editorial Features Overview -->
+    <section class="nx-section">
+      <div class="container">
+        <div class="row align-items-end mb-5 g-3">
+          <div class="col-lg-7 reveal">
+            <div class="section-kicker">Unified Platform Architecture</div>
+            <h2 class="display-section mb-0">Everything needed to move from <em class="editorial-italic text-forest">potential</em> to proof.</h2>
+          </div>
+          <div class="col-lg-5 text-lg-end reveal reveal-delay-1">
+            <a href="public/features.html" class="btn-nx btn-nx-outline">Explore All 9 Capabilities <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="editorial-bento">
+          <div class="bento-panel bento-panel-forest bento-span-7 reveal">
+            <div class="d-flex justify-content-between align-items-start mb-4">
+              <span class="nx-badge" style="background:rgba(214,183,122,0.16);color:var(--gold);border-color:rgba(214,183,122,0.3);">Flagship Studio</span>
+              <i class="bi bi-bar-chart-steps fs-2" style="color:var(--gold);"></i>
+            </div>
+            <h3 class="font-editorial fs-2 text-white mb-3">Precision Skill Gap Intelligence</h3>
+            <p class="mb-4" style="color:rgba(247,245,239,0.78);max-width:480px;">
+              Compare your current fluency against realistic hiring benchmarks for every role. Surface missing skills instantly and convert each gap into a prioritized learning action.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="nx-badge" style="background:rgba(255,255,255,0.1);color:#F7F5EF;">Benchmark Charts</span>
+              <span class="nx-badge" style="background:rgba(255,255,255,0.1);color:#F7F5EF;">Strength Mapping</span>
+              <span class="nx-badge" style="background:rgba(255,255,255,0.1);color:#F7F5EF;">Simulated AI Scoring</span>
+            </div>
+          </div>
+
+          <div class="bento-panel bento-panel-gold bento-span-5 reveal reveal-delay-1">
+            <i class="bi bi-file-earmark-check fs-2 text-orange mb-3 d-inline-block"></i>
+            <h3 class="h4 fw-bold mb-2">Resume Analyzer (Demo)</h3>
+            <p class="small text-secondary-tone mb-4">Upload PDF or DOCX files, inspect simulated skill extraction, view missing keywords, and export an actionable demo report.</p>
+            <a href="learner/resume-analyzer.html" class="small fw-bold text-forest d-inline-flex align-items-center gap-1">Try Resume Studio <i class="bi bi-arrow-right"></i></a>
+          </div>
+
+          <div class="bento-panel bento-span-4 reveal">
+            <i class="bi bi-clipboard2-pulse fs-3 text-forest mb-3 d-inline-block"></i>
+            <h3 class="h5 fw-bold mb-2">Timed Skill Assessments</h3>
+            <p class="small text-secondary-tone mb-0">Interactive multi-choice evaluations with live timer, question jumps, score summaries, and instant answer reviews.</p>
+          </div>
+
+          <div class="bento-panel bento-panel-soft bento-span-4 reveal reveal-delay-1">
+            <i class="bi bi-code-square fs-3 text-orange mb-3 d-inline-block"></i>
+            <h3 class="h5 fw-bold mb-2">Coding Challenges</h3>
+            <p class="small text-secondary-tone mb-0">Sharpen algorithms, SQL, and system thinking with difficulty tiers, hints, and simulated solution checks.</p>
+          </div>
+
+          <div class="bento-panel bento-span-4 reveal reveal-delay-2">
+            <i class="bi bi-briefcase fs-3 text-gold mb-3 d-inline-block"></i>
+            <h3 class="h5 fw-bold mb-2">Editorial Portfolio Builder</h3>
+            <p class="small text-secondary-tone mb-0">Curate projects, stack tags, and certifications in a clean shareable preview persisted right in your browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Nexrole Works + 3D Resume Document Mockup -->
+    <section class="nx-section bg-soft pattern-editorial">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6 reveal">
+            <div class="section-kicker">How Nexrole Works</div>
+            <h2 class="display-section mb-4">Four deliberate steps to career momentum.</h2>
+            <div class="step-row">
+              <div class="step-num">01</div>
+              <div>
+                <h3 class="h5 fw-bold mb-1">Choose your destination</h3>
+                <p class="small text-secondary-tone mb-0">Explore curated career tracks with transparent salary ranges, demand indicators, and required technical stacks.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">02</div>
+              <div>
+                <h3 class="h5 fw-bold mb-1">Audit resume &amp; baseline skills</h3>
+                <p class="small text-secondary-tone mb-0">Run a simulated resume check and take timed assessments to establish a clear starting point.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">03</div>
+              <div>
+                <h3 class="h5 fw-bold mb-1">Follow your staged roadmap</h3>
+                <p class="small text-secondary-tone mb-0">Work through Beginner, Intermediate, and Advanced milestones with tracked progress and recommended labs.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">04</div>
+              <div>
+                <h3 class="h5 fw-bold mb-1">Build proof recruiters trust</h3>
+                <p class="small text-secondary-tone mb-0">Complete guided projects, solve coding prompts, and publish everything inside your Nexrole portfolio.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal reveal-delay-2">
+            <div class="resume-3d-frame">
+              <div class="resume-sheet">
+                <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+                  <div>
+                    <div class="font-editorial fs-4 fw-bold" style="color:#173D32;">Aarav Menon</div>
+                    <div class="small text-secondary-tone">Aspiring Python &amp; Backend Engineer</div>
+                  </div>
+                  <span class="nx-badge nx-badge-success"><i class="bi bi-stars"></i> 78 Score (Demo)</span>
+                </div>
+                <div class="mb-3">
+                  <div class="small fw-bold text-uppercase mb-2" style="letter-spacing:0.08em;color:#77786F;font-size:0.68rem;">Extracted Skills</div>
+                  <div class="d-flex flex-wrap gap-1">
+                    <span class="nx-badge nx-badge-forest">Python</span>
+                    <span class="nx-badge nx-badge-forest">SQL</span>
+                    <span class="nx-badge nx-badge-forest">REST APIs</span>
+                    <span class="nx-badge nx-badge-forest">Git</span>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <div class="small fw-bold text-uppercase mb-2" style="letter-spacing:0.08em;color:#77786F;font-size:0.68rem;">Recommended Additions</div>
+                  <div class="d-flex flex-wrap gap-1">
+                    <span class="nx-badge nx-badge-orange">+ Docker</span>
+                    <span class="nx-badge nx-badge-orange">+ Automated Testing</span>
+                  </div>
+                </div>
+                <div class="p-3 rounded-3" style="background:#F7F5EF;border:1px solid #E5E1D7;">
+                  <div class="small fw-bold mb-1" style="color:#173D32;"><i class="bi bi-lightbulb text-orange"></i> Editorial Feedback</div>
+                  <div class="small" style="color:#5B5D55;">“Strong technical foundation. Quantify latency or time-saved outcomes inside your internship bullet points.”</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Career Paths -->
+    <section class="nx-section">
+      <div class="container">
+        <div class="row align-items-end mb-5 g-3">
+          <div class="col-lg-7 reveal">
+            <div class="section-kicker">Career Catalog</div>
+            <h2 class="display-section mb-0">High-conviction pathways shaping modern teams.</h2>
+          </div>
+          <div class="col-lg-5 text-lg-end reveal reveal-delay-1">
+            <a href="public/careers.html" class="btn-nx btn-nx-primary">Browse All Careers <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="row g-4" id="homePopularCareers"></div>
+      </div>
+    </section>
+
+    <!-- Skill Development Showcase with Editorial Photography -->
+    <section class="nx-section bg-soft">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6 reveal">
+            <div class="photo-editorial-wrap" style="height: 440px;">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" alt="Collaborative learners building software projects together in a warm workspace" loading="lazy">
+              <div class="photo-caption-pill">
+                <div class="small fw-bold" style="color:var(--gold);">Guided Studio Learning</div>
+                <div class="small">Turn theoretical courses into shippable portfolio milestones.</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 reveal reveal-delay-1">
+            <div class="section-kicker">Skill Development Showcase</div>
+            <h2 class="display-section mb-3">A structured roadmap that respects your pace.</h2>
+            <p class="lead-copy mb-4">Skip scattered playlists. Nexrole sequences foundational concepts, practical projects, and assessment checkpoints into one coherent timeline.</p>
+            <div class="roadmap-preview-track">
+              <div class="roadmap-preview-node is-active">
+                <div class="d-flex justify-content-between small fw-bold"><span class="text-orange">Stage 01 · Beginner</span><span>Weeks 1–4</span></div>
+                <div class="fw-bold mt-1">Language Fluency, Git &amp; SQL Core</div>
+              </div>
+              <div class="roadmap-preview-node">
+                <div class="d-flex justify-content-between small fw-bold"><span class="text-gold">Stage 02 · Intermediate</span><span>Weeks 5–9</span></div>
+                <div class="fw-bold mt-1">APIs, Testing &amp; First Capstone Build</div>
+              </div>
+              <div class="roadmap-preview-node mb-0">
+                <div class="d-flex justify-content-between small fw-bold"><span class="text-forest">Stage 03 · Advanced</span><span>Weeks 10–14</span></div>
+                <div class="fw-bold mt-1">Security, Containers &amp; Portfolio Launch</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Nexrole -->
+    <section class="nx-section">
+      <div class="container">
+        <div class="text-center mx-auto mb-5 reveal" style="max-width:640px;">
+          <div class="section-kicker">Why Choose Nexrole</div>
+          <h2 class="display-section">Editorial calm meets enterprise rigor.</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 reveal">
+            <div class="nx-card h-100">
+              <div class="career-icon-box mb-3"><i class="bi bi-compass"></i></div>
+              <h3 class="h5 fw-bold mb-2">Role-First Clarity</h3>
+              <p class="small text-secondary-tone mb-0">Every skill, quiz, and project connects back to a concrete career pathway — never random busywork.</p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal reveal-delay-1">
+            <div class="nx-card h-100">
+              <div class="career-icon-box mb-3" style="background:var(--orange-tint);color:var(--orange);"><i class="bi bi-layers"></i></div>
+              <h3 class="h5 fw-bold mb-2">All-in-One Workspace</h3>
+              <p class="small text-secondary-tone mb-0">Replace disconnected docs, checklists, and spreadsheets with one unified learner and admin experience.</p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal reveal-delay-2">
+            <div class="nx-card h-100">
+              <div class="career-icon-box mb-3" style="background:var(--gold-tint);color:var(--gold-deep);"><i class="bi bi-shield-check"></i></div>
+              <h3 class="h5 fw-bold mb-2">Transparent Prototype</h3>
+              <p class="small text-secondary-tone mb-0">Demo simulations are honestly labeled, and the modular code is architected for a future Flask + AI backend.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="nx-section bg-soft">
+      <div class="container">
+        <div class="text-center mx-auto mb-5 reveal" style="max-width:620px;">
+          <div class="section-kicker">Learner Stories (Demo)</div>
+          <h2 class="display-section">Designed around how real growth feels.</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 reveal">
+            <div class="testimonial-card">
+              <div class="testimonial-quote-mark">“</div>
+              <p class="small text-secondary-tone flex-grow-1 mb-4">Seeing my exact skill gap chart alongside a structured roadmap immediately calmed the overwhelm of preparing for backend roles.</p>
+              <div class="d-flex align-items-center gap-3">
+                <span class="nx-avatar nx-avatar-sm">AM</span>
+                <div><div class="fw-bold small">Aarav Menon</div><div class="text-secondary-tone" style="font-size:0.75rem;">CS Senior · Python Track</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 reveal reveal-delay-1">
+            <div class="testimonial-card">
+              <div class="testimonial-quote-mark">“</div>
+              <p class="small text-secondary-tone flex-grow-1 mb-4">The editorial portfolio studio helped me organize two case studies cleanly without fighting complicated templates.</p>
+              <div class="d-flex align-items-center gap-3">
+                <span class="nx-avatar nx-avatar-sm" style="background:var(--orange);color:#FFF;">MN</span>
+                <div><div class="fw-bold small">Meera Nair</div><div class="text-secondary-tone" style="font-size:0.75rem;">Product Design Learner</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 reveal reveal-delay-2">
+            <div class="testimonial-card">
+              <div class="testimonial-quote-mark">“</div>
+              <p class="small text-secondary-tone flex-grow-1 mb-4">As a mentor reviewing the admin console, managing careers, skills, and assessments in one calm interface feels effortless.</p>
+              <div class="d-flex align-items-center gap-3">
+                <span class="nx-avatar nx-avatar-sm" style="background:var(--forest-soft);">PS</span>
+                <div><div class="fw-bold small">Priya Sharma</div><div class="text-secondary-tone" style="font-size:0.75rem;">Curriculum Lead · Demo</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="nx-section">
+      <div class="container">
+        <div class="cta-forest-banner reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <div class="section-kicker" style="color:var(--gold);">Start Your Next Chapter</div>
+              <h2 class="display-section text-white mb-3">Ready to turn ambition into a measurable roadmap?</h2>
+              <p class="mb-0" style="color:rgba(247,245,239,0.8);max-width:540px;">Explore the full learner dashboard or enterprise admin console immediately using local demo data — no signup walls required.</p>
+            </div>
+            <div class="col-lg-4 d-flex flex-wrap gap-3 justify-content-lg-end">
+              <a href="public/register.html" class="btn-nx btn-nx-accent btn-nx-lg">Create Demo Account</a>
+              <a href="learner/dashboard.html" class="btn-nx btn-nx-light btn-nx-lg">Open Workspace</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="nxPublicFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/public.js"></script>
+</body>
+</html>
