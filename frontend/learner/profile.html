@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — Nexrole</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/learner.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-layout="learner" data-page="profile" data-title="My Profile" data-root="../">
+  <div class="app-shell">
+    <aside id="nxAppSidebar"></aside>
+    <div class="app-main">
+      <header id="nxAppTopbar"></header>
+      <main class="app-content">
+        <div class="nx-card mb-4">
+          <div class="row align-items-center g-4">
+            <div class="col-md-auto">
+              <div class="nx-avatar nx-avatar-lg" id="profileHeroAvatar">AM</div>
+            </div>
+            <div class="col-md">
+              <h1 class="font-editorial fs-3 mb-1" id="profileHeroName">Aarav Menon</h1>
+              <div class="text-secondary-tone small mb-2" id="profileHeroHeadline">Aspiring Python &amp; Backend Engineer</div>
+              <div class="d-flex flex-wrap gap-1 mb-2" id="profileTechBadges"></div>
+              <div class="d-flex flex-wrap gap-1" id="profileSoftBadges"></div>
+            </div>
+            <div class="col-md-3">
+              <div class="d-flex justify-content-between small fw-bold mb-1">
+                <span>Profile strength</span>
+                <span class="text-forest" id="profileCompletionText">92% Complete</span>
+              </div>
+              <div class="nx-progress"><div class="nx-progress-bar bar-success" id="profileCompletionBar" style="width:92%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <form id="profileForm" class="nx-card" novalidate>
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2 class="h5 fw-bold mb-0">Personal &amp; Career Details</h2>
+              <div class="small text-secondary-tone">Changes persist locally inside your browser storage.</div>
+            </div>
+            <button type="submit" class="btn-nx btn-nx-primary btn-nx-sm"><i class="bi bi-check2"></i> Save Profile</button>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="pfName" class="nx-label">Full name</label>
+              <input type="text" id="pfName" class="nx-input">
+              <span class="nx-error-text" data-error-for="pfName"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="pfEmail" class="nx-label">Email address</label>
+              <input type="email" id="pfEmail" class="nx-input">
+              <span class="nx-error-text" data-error-for="pfEmail"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="pfHeadline" class="nx-label">Professional headline</label>
+              <input type="text" id="pfHeadline" class="nx-input">
+            </div>
+            <div class="col-md-6">
+              <label for="pfLocation" class="nx-label">Location</label>
+              <input type="text" id="pfLocation" class="nx-input">
+            </div>
+            <div class="col-md-6">
+              <label for="pfEducation" class="nx-label">Education</label>
+              <input type="text" id="pfEducation" class="nx-input">
+            </div>
+            <div class="col-md-6">
+              <label for="pfStatus" class="nx-label">Current status</label>
+              <input type="text" id="pfStatus" class="nx-input">
+            </div>
+            <div class="col-12">
+              <label for="pfBio" class="nx-label">Short bio</label>
+              <textarea id="pfBio" class="nx-textarea" rows="3"></textarea>
+            </div>
+            <div class="col-md-6">
+              <label for="pfTechSkills" class="nx-label">Technical skills (comma separated)</label>
+              <input type="text" id="pfTechSkills" class="nx-input" placeholder="Python, SQL, Git...">
+            </div>
+            <div class="col-md-6">
+              <label for="pfSoftSkills" class="nx-label">Soft skills (comma separated)</label>
+              <input type="text" id="pfSoftSkills" class="nx-input" placeholder="Communication, Teamwork...">
+            </div>
+            <div class="col-md-6">
+              <label for="pfExperience" class="nx-label">Experience</label>
+              <input type="text" id="pfExperience" class="nx-input">
+            </div>
+            <div class="col-md-6">
+              <label for="pfCertifications" class="nx-label">Certifications</label>
+              <input type="text" id="pfCertifications" class="nx-input">
+            </div>
+            <div class="col-md-6">
+              <label for="pfGithub" class="nx-label">GitHub profile URL</label>
+              <input type="url" id="pfGithub" class="nx-input" placeholder="https://github.com/username">
+              <span class="nx-error-text" data-error-for="pfGithub"></span>
+            </div>
+            <div class="col-md-6">
+              <label for="pfLinkedin" class="nx-label">LinkedIn profile URL</label>
+              <input type="url" id="pfLinkedin" class="nx-input" placeholder="https://linkedin.com/in/username">
+              <span class="nx-error-text" data-error-for="pfLinkedin"></span>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/validation.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/learner.js"></script>
+</body>
+</html>
