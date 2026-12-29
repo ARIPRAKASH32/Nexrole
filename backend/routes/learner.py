@@ -17,6 +17,7 @@ from backend.models import (
 from backend.security import (
     SLUG_REGEX,
     login_required,
+    pagination_meta,
     validate_int_id,
     validate_pagination,
     validate_url,
@@ -138,7 +139,7 @@ def resumes():
             .order_by(Resume.created_at.desc())
             .paginate(page=page, per_page=per_page, error_out=False)
         )
-        return jsonify({"resumes": [r.to_dict() for r in items.items]}), 200
+        return jsonify({"resumes": [r.to_dict() for r in items.items], **pagination_meta(items)}), 200
 
     if "file" not in request.files:
         return jsonify({"error": "No file provided."}), 400
