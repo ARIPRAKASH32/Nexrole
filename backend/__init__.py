@@ -6,7 +6,7 @@ from flask import Flask, g, jsonify
 from sqlalchemy import text
 
 from backend.config import DevelopmentConfig, ProductionConfig, TestingConfig
-from backend.extensions import cors, csrf, db, limiter
+from backend.extensions import configure_sqlite, cors, csrf, db, limiter
 from backend.models import User
 from backend.routes.admin import admin_bp
 from backend.routes.auth import auth_bp
@@ -43,6 +43,7 @@ def create_app(config_name: str | None = None) -> Flask:
         handler.addFilter(RedactingFilter())
 
     db.init_app(app)
+    configure_sqlite(app)
     csrf.init_app(app)
     limiter.init_app(app)
 
