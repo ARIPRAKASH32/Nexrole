@@ -1,0 +1,2 @@
+def build_csp_header() -> str:
+    return "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net;"
