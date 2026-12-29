@@ -2,7 +2,7 @@ from flask import Blueprint, g, jsonify, request, session
 from flask_wtf.csrf import generate_csrf
 
 from backend.extensions import db, limiter
-from backend.models import User
+from backend.models import User, utcnow
 from backend.security import (
     hash_password,
     login_required,
@@ -69,6 +69,8 @@ def login():
     if not user or not verify_password(user.password_hash, password):
         return jsonify({"error": "Invalid email or password."}), 401
 
+    user.last_login_at = utcnow()
+    db.session.commit()
     rotate_session(user)
     return jsonify({"user": user.to_private_dict()}), 200
 
