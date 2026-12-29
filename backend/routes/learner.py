@@ -7,12 +7,14 @@ from flask import Blueprint, current_app, g, jsonify, request, send_file
 from backend.extensions import db
 from backend.models import (
     AssessmentAttempt,
+    Career,
     ChallengeSubmission,
     Notification,
     Portfolio,
     Resume,
     Roadmap,
     SavedProject,
+    Skill,
 )
 from backend.security import (
     SLUG_REGEX,
@@ -375,3 +377,65 @@ def mark_notification_read(notif_id):
     notif.is_read = True
     db.session.commit()
     return jsonify({"notification": notif.to_dict()}), 200
+
+
+# --- Careers & Skills Search ---
+@learner_bp.route("/careers", methods=["GET"])
+@login_required
+def search_careers():
+    page, per_page = validate_pagination(request.args.get("page"), request.args.get("per_page"))
+    q = (request.args.get("q") or "").strip()[:100]
+    sort = (request.args.get("sort") or "title_asc").strip().lower()
+
+    query = Career.query
+    if q:
+        query = query.filter(Career.title.ilike(f"%{q}%") | Career.description.ilike(f"%{q}%"))
+
+    if sort == "title_desc":
+        query = query.order_by(Career.title.desc())
+    else:
+        query = query.order_by(Career.title.asc())
+
+    items = query.paginate(page=page, per_page=per_page, error_out=False)
+    return jsonify({
+        "careers": [
+            {"id": c.id, "slug": c.slug, "title": c.title, "description": c.description}
+            for c in items.items
+        ],
+        "total": items.total,
+        "page": items.page,
+        "per_page": items.per_page,
+        "pages": items.pages,
+    }), 200
+
+
+@learner_bp.route("/skills", methods=["GET"])
+@login_required
+def search_skills():
+    page, per_page = validate_pagination(request.args.get("page"), request.args.get("per_page"))
+    q = (request.args.get("q") or "").strip()[:100]
+    category = (request.args.get("category") or "").strip()[:80]
+    sort = (request.args.get("sort") or "name_asc").strip().lower()
+
+    query = Skill.query
+    if q:
+        query = query.filter(Skill.name.ilike(f"%{q}%"))
+    if category:
+        query = query.filter(Skill.category == category)
+
+    if sort == "name_desc":
+        query = query.order_by(Skill.name.desc())
+    else:
+        query = query.order_by(Skill.name.asc())
+
+    items = query.paginate(page=page, per_page=per_page, error_out=False)
+    return jsonify({
+        "skills": [
+            {"id": s.id, "name": s.name, "category": s.category}
+            for s in items.items
+        ],
+        "total": items.total,
+        "page": items.page,
+        "per_page": items.per_page,
+        "pages": items.pages,
+    }), 200
