@@ -2,7 +2,7 @@ from flask import Blueprint, jsonify, request
 
 from backend.extensions import db
 from backend.models import Career, Skill, User
-from backend.security import SLUG_REGEX, require_role, validate_pagination
+from backend.security import SLUG_REGEX, pagination_meta, require_role, validate_pagination
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/api/admin")
 
@@ -24,7 +24,7 @@ def list_users():
             {"id": u.id, "email": u.email, "role": u.role, "full_name": u.full_name}
             for u in items.items
         ],
-        "total": items.total,
+        **pagination_meta(items),
     }), 200
 
 

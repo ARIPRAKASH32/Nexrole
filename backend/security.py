@@ -85,6 +85,16 @@ def validate_pagination(page_raw, per_page_raw, max_per_page=50) -> tuple[int, i
     return page, per_page
 
 
+def pagination_meta(pagination) -> dict:
+    """Return standardized pagination metadata from a SQLAlchemy Pagination object."""
+    return {
+        "total": pagination.total,
+        "page": pagination.page,
+        "per_page": pagination.per_page,
+        "pages": pagination.pages,
+    }
+
+
 def rotate_session(user: User) -> None:
     """Clear existing session data to prevent fixation and bind new server-side session."""
     session.clear()
