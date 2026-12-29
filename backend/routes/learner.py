@@ -7,12 +7,15 @@ from flask import Blueprint, current_app, g, jsonify, request, send_file
 from backend.extensions import db
 from backend.models import (
     AssessmentAttempt,
+    Career,
     ChallengeSubmission,
     Notification,
     Portfolio,
     Resume,
     Roadmap,
     SavedProject,
+    Skill,
+    User,
 )
 from backend.security import (
     SLUG_REGEX,
@@ -356,6 +359,23 @@ def public_portfolio(slug):
     if not portfolio:
         return jsonify({"error": "Not found."}), 404
     return jsonify({"portfolio": portfolio.to_public_dict()}), 200
+
+
+@public_bp.route("/stats", methods=["GET"])
+def public_stats():
+    learners_count = User.query.filter_by(role="learner").count()
+    careers_count = Career.query.count()
+    skills_count = Skill.query.count()
+    roadmaps_count = Roadmap.query.count()
+    return jsonify({
+        "success": True,
+        "data": {
+            "learners": learners_count,
+            "careers": careers_count,
+            "skills": skills_count,
+            "roadmaps": roadmaps_count,
+        },
+    }), 200
 
 
 # --- Notifications ---
