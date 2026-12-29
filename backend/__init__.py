@@ -3,7 +3,7 @@ import os
 
 from dotenv import load_dotenv
 from flask import Flask, g, jsonify
-from sqlalchemy import text
+from sqlalchemy import inspect, text
 
 from backend.config import DevelopmentConfig, ProductionConfig, TestingConfig
 from backend.extensions import cors, csrf, db, limiter
@@ -108,6 +108,39 @@ def create_app(config_name: str | None = None) -> Flask:
         except Exception:
             app.logger.error("Health check failed: database unreachable.")
             return jsonify({"status": "degraded", "database": "unreachable"}), 503
+
+    @app.get("/api/health/ready")
+    def readiness_check():
+        checks = {"database": "ok", "uploads": "ok"}
+        ready = True
+
+        try:
+            db.session.execute(text("SELECT 1"))
+            existing_tables = set(inspect(db.engine).get_table_names())
+            required_tables = set(db.metadata.tables.keys())
+            if not required_tables.issubset(existing_tables):
+                checks["database"] = "missing_tables"
+                ready = False
+        except Exception:
+            app.logger.error("Readiness check failed: database error.")
+            checks["database"] = "error"
+            ready = False
+
+        upload_dir = app.config.get("UPLOAD_FOLDER", "")
+        try:
+            if not upload_dir:
+                raise ValueError("Upload folder not configured")
+            os.makedirs(upload_dir, exist_ok=True)
+            if not os.access(upload_dir, os.W_OK):
+                checks["uploads"] = "not_writable"
+                ready = False
+        except Exception:
+            app.logger.error("Readiness check failed: upload directory unavailable.")
+            checks["uploads"] = "error"
+            ready = False
+
+        status_code = 200 if ready else 503
+        return jsonify({"status": "ready" if ready else "not_ready", "checks": checks}), status_code
 
     with app.app_context():
         db.create_all()
