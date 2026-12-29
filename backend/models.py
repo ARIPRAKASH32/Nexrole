@@ -91,6 +91,8 @@ class Roadmap(db.Model):
     career_slug = db.Column(db.String(100), nullable=False)
     title = db.Column(db.String(150), nullable=False)
     progress_json = db.Column(db.Text, nullable=False, default="{}")
+    is_archived = db.Column(db.Boolean, nullable=False, default=False)
+    archived_at = db.Column(db.DateTime(timezone=True), nullable=True)
     created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
     updated_at = db.Column(db.DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
 
@@ -100,6 +102,7 @@ class Roadmap(db.Model):
             "career_slug": self.career_slug,
             "title": self.title,
             "progress_json": self.progress_json,
+            "is_archived": self.is_archived,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }
 
@@ -123,6 +126,8 @@ class SavedProject(db.Model):
     title = db.Column(db.String(150), nullable=False)
     description = db.Column(db.Text, nullable=False, default="")
     repo_url = db.Column(db.String(500), nullable=False, default="")
+    is_archived = db.Column(db.Boolean, nullable=False, default=False)
+    archived_at = db.Column(db.DateTime(timezone=True), nullable=True)
     created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
 
 
