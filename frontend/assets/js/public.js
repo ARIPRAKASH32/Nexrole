@@ -220,20 +220,32 @@
       });
     }
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
       const okEmail = V.validateEmail(emailEl);
-      const okPw = V.validatePassword(pwEl, 6);
+      const okPw = V.validatePassword(pwEl, 1);
       if (!okEmail || !okPw) return;
 
       const btn = form.querySelector('button[type="submit"]');
+      const originalHtml = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = '<span class="nx-spinner nx-spinner-light"></span> Signing in...';
-      const target = roleEl.value === 'admin' ? '../admin/dashboard.html' : '../learner/dashboard.html';
-      setTimeout(function () {
+
+      try {
+        const data = await window.NexroleAPI.post('/api/auth/login', {
+          email: emailEl.value.trim(),
+          password: pwEl.value,
+        });
         window.NexroleApp.showToast('Signed in to Nexrole workspace.', 'success');
+        const target = data.user && data.user.role === 'admin'
+          ? '../admin/dashboard.html'
+          : '../learner/dashboard.html';
         window.location.href = target;
-      }, 650);
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        window.NexroleApp.showToast(err.message || 'Sign in failed.', 'error');
+      }
     });
   }
 
@@ -262,7 +274,7 @@
       });
     }
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
       const nameEl = document.getElementById('regName');
       const emailEl = document.getElementById('regEmail');
@@ -273,7 +285,7 @@
 
       const v1 = V.validateRequired(nameEl, 'Full name');
       const v2 = V.validateEmail(emailEl);
-      const v3 = V.validatePassword(pwEl, 8);
+      const v3 = V.validatePassword(pwEl, 10);
       const v4 = V.validateConfirmPassword(pwEl, confirmEl);
       const v5 = V.validateRequired(eduEl, 'Education level');
       const v6 = V.validateRequired(statusEl, 'Current status');
@@ -283,15 +295,25 @@
       if (termsErr) termsErr.textContent = v8 ? '' : 'Please accept the terms to continue.';
       if (!(v1 && v2 && v3 && v4 && v5 && v6 && v7 && v8)) return;
 
-      const initials = nameEl.value.trim().split(/\s+/).map(function (p) { return p[0]; }).slice(0, 2).join('').toUpperCase();
-      const profile = window.NexroleStorage.getProfile();
-      profile.name = nameEl.value.trim();
-      profile.email = emailEl.value.trim();
-      profile.education = eduEl.value;
-      profile.status = statusEl.value;
-      profile.avatarInitials = initials || 'NX';
-      window.NexroleStorage.set('profile', profile);
-      window.NexroleStorage.set('selectedCareer', careerSel.value);
+      const btn = form.querySelector('button[type="submit"]');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="nx-spinner nx-spinner-light"></span> Creating account...';
+
+      try {
+        await window.NexroleAPI.post('/api/auth/register', {
+          full_name: nameEl.value.trim(),
+          email: emailEl.value.trim(),
+          password: pwEl.value,
+        });
+        window.NexroleApp.showToast('Account created! Redirecting to dashboard...', 'success');
+        window.location.href = '../learner/dashboard.html';
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        window.NexroleApp.showToast(err.message || 'Registration failed.', 'error');
+      }
+    });
 
       window.NexroleApp.showToast('account created! Redirecting to your workspace...', 'success');
       setTimeout(function () { window.location.href = '../learner/dashboard.html'; }, 750);
