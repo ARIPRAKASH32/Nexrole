@@ -13,6 +13,7 @@ from backend.models import (
     Resume,
     Roadmap,
     SavedProject,
+    utcnow,
 )
 from backend.security import (
     SLUG_REGEX,
@@ -247,7 +248,11 @@ def get_assessment(attempt_id):
 @login_required
 def roadmaps():
     if request.method == "GET":
-        items = Roadmap.query.filter_by(user_id=g.current_user.id).all()
+        include_archived = request.args.get("include_archived", "").lower() == "true"
+        query = Roadmap.query.filter_by(user_id=g.current_user.id)
+        if not include_archived:
+            query = query.filter_by(is_archived=False)
+        items = query.all()
         return jsonify({"roadmaps": [r.to_dict() for r in items]}), 200
 
     data = request.get_json(silent=True)
@@ -283,15 +288,49 @@ def update_roadmap(roadmap_id):
     return jsonify({"roadmap": roadmap.to_dict()}), 200
 
 
+@learner_bp.route("/roadmaps/<int:roadmap_id>/archive", methods=["POST"])
+@login_required
+def archive_roadmap(roadmap_id):
+    roadmap = Roadmap.query.get_or_404(roadmap_id)
+    if roadmap.user_id != g.current_user.id:
+        return jsonify({"error": "Forbidden."}), 403
+    roadmap.is_archived = True
+    roadmap.archived_at = utcnow()
+    db.session.commit()
+    return jsonify({"roadmap": roadmap.to_dict()}), 200
+
+
+@learner_bp.route("/roadmaps/<int:roadmap_id>/restore", methods=["POST"])
+@login_required
+def restore_roadmap(roadmap_id):
+    roadmap = Roadmap.query.get_or_404(roadmap_id)
+    if roadmap.user_id != g.current_user.id:
+        return jsonify({"error": "Forbidden."}), 403
+    roadmap.is_archived = False
+    roadmap.archived_at = None
+    db.session.commit()
+    return jsonify({"roadmap": roadmap.to_dict()}), 200
+
+
 # --- Saved Projects ---
 @learner_bp.route("/projects", methods=["GET", "POST"])
 @login_required
 def projects():
     if request.method == "GET":
-        items = SavedProject.query.filter_by(user_id=g.current_user.id).all()
+        include_archived = request.args.get("include_archived", "").lower() == "true"
+        query = SavedProject.query.filter_by(user_id=g.current_user.id)
+        if not include_archived:
+            query = query.filter_by(is_archived=False)
+        items = query.all()
         return jsonify({
             "projects": [
-                {"id": p.id, "title": p.title, "description": p.description, "repo_url": p.repo_url}
+                {
+                    "id": p.id,
+                    "title": p.title,
+                    "description": p.description,
+                    "repo_url": p.repo_url,
+                    "is_archived": p.is_archived,
+                }
                 for p in items
             ]
         }), 200
@@ -313,7 +352,31 @@ def projects():
     )
     db.session.add(proj)
     db.session.commit()
-    return jsonify({"project": {"id": proj.id, "title": proj.title, "repo_url": proj.repo_url}}), 201
+    return jsonify({"project": {"id": proj.id, "title": proj.title, "repo_url": proj.repo_url, "is_archived": proj.is_archived}}), 201
+
+
+@learner_bp.route("/projects/<int:project_id>/archive", methods=["POST"])
+@login_required
+def archive_project(project_id):
+    proj = SavedProject.query.get_or_404(project_id)
+    if proj.user_id != g.current_user.id:
+        return jsonify({"error": "Forbidden."}), 403
+    proj.is_archived = True
+    proj.archived_at = utcnow()
+    db.session.commit()
+    return jsonify({"project": {"id": proj.id, "title": proj.title, "is_archived": proj.is_archived}}), 200
+
+
+@learner_bp.route("/projects/<int:project_id>/restore", methods=["POST"])
+@login_required
+def restore_project(project_id):
+    proj = SavedProject.query.get_or_404(project_id)
+    if proj.user_id != g.current_user.id:
+        return jsonify({"error": "Forbidden."}), 403
+    proj.is_archived = False
+    proj.archived_at = None
+    db.session.commit()
+    return jsonify({"project": {"id": proj.id, "title": proj.title, "is_archived": proj.is_archived}}), 200
 
 
 # --- Portfolio ---
