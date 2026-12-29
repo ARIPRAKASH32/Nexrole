@@ -99,6 +99,10 @@ def create_app(config_name: str | None = None) -> Flask:
     app.register_blueprint(admin_bp)
     app.register_blueprint(pages_bp)
 
+    @app.get("/api/health")
+    def health_check():
+        return jsonify({"status": "ok"}), 200
+
     with app.app_context():
         db.create_all()
         _seed_admin_from_env()
