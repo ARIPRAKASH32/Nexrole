@@ -23,7 +23,7 @@ class User(db.Model):
     avatar_filename = db.Column(db.String(255), nullable=True)
     settings_json = db.Column(db.Text, nullable=False, default="{}")
 
-    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False, index=True)
     updated_at = db.Column(db.DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
 
     def to_private_dict(self):
@@ -50,7 +50,7 @@ class Resume(db.Model):
     mime_type = db.Column(db.String(100), nullable=False)
     size_bytes = db.Column(db.Integer, nullable=False)
     analysis_summary = db.Column(db.Text, nullable=False, default="")
-    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False, index=True)
 
     def to_dict(self):
         return {
@@ -71,7 +71,7 @@ class AssessmentAttempt(db.Model):
     title = db.Column(db.String(150), nullable=False)
     score = db.Column(db.Integer, nullable=False, default=0)
     answers_json = db.Column(db.Text, nullable=False, default="{}")
-    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False, index=True)
 
     def to_dict(self):
         return {
@@ -91,7 +91,7 @@ class Roadmap(db.Model):
     career_slug = db.Column(db.String(100), nullable=False)
     title = db.Column(db.String(150), nullable=False)
     progress_json = db.Column(db.Text, nullable=False, default="{}")
-    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False, index=True)
     updated_at = db.Column(db.DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
 
     def to_dict(self):
@@ -112,7 +112,7 @@ class ChallengeSubmission(db.Model):
     challenge_id = db.Column(db.String(80), nullable=False)
     content = db.Column(db.Text, nullable=False)
     status = db.Column(db.String(30), nullable=False, default="submitted")
-    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False, index=True)
 
 
 class SavedProject(db.Model):
@@ -123,7 +123,7 @@ class SavedProject(db.Model):
     title = db.Column(db.String(150), nullable=False)
     description = db.Column(db.Text, nullable=False, default="")
     repo_url = db.Column(db.String(500), nullable=False, default="")
-    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False, index=True)
 
 
 class Portfolio(db.Model):
@@ -162,7 +162,7 @@ class Notification(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     message = db.Column(db.String(300), nullable=False)
     is_read = db.Column(db.Boolean, nullable=False, default=False)
-    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False, index=True)
 
     def to_dict(self):
         return {
