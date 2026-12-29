@@ -25,6 +25,7 @@ class User(db.Model):
 
     created_at = db.Column(db.DateTime(timezone=True), default=utcnow, nullable=False)
     updated_at = db.Column(db.DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+    last_login_at = db.Column(db.DateTime(timezone=True), nullable=True)
 
     def to_private_dict(self):
         return {
@@ -37,6 +38,7 @@ class User(db.Model):
             "dob": self.dob,
             "has_avatar": bool(self.avatar_filename),
             "created_at": self.created_at.isoformat() if self.created_at else None,
+            "last_login_at": self.last_login_at.isoformat() if self.last_login_at else None,
         }
 
 
