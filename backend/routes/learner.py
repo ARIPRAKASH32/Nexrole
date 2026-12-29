@@ -375,3 +375,23 @@ def mark_notification_read(notif_id):
     notif.is_read = True
     db.session.commit()
     return jsonify({"notification": notif.to_dict()}), 200
+
+
+@learner_bp.route("/notifications/read-all", methods=["POST"])
+@login_required
+def mark_all_notifications_read():
+    updated_count = (
+        Notification.query.filter_by(user_id=g.current_user.id, is_read=False)
+        .update({"is_read": True}, synchronize_session=False)
+    )
+    db.session.commit()
+    message = (
+        "All notifications marked as read"
+        if updated_count > 0
+        else "No unread notifications to update"
+    )
+    return jsonify({
+        "success": True,
+        "message": message,
+        "updated_count": updated_count,
+    }), 200
