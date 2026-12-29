@@ -3,6 +3,7 @@ import os
 
 from dotenv import load_dotenv
 from flask import Flask, g, jsonify
+from sqlalchemy import text
 
 from backend.config import DevelopmentConfig, ProductionConfig, TestingConfig
 from backend.extensions import cors, csrf, db, limiter
@@ -101,7 +102,12 @@ def create_app(config_name: str | None = None) -> Flask:
 
     @app.get("/api/health")
     def health_check():
-        return jsonify({"status": "ok"}), 200
+        try:
+            db.session.execute(text("SELECT 1"))
+            return jsonify({"status": "ok", "database": "connected"}), 200
+        except Exception:
+            app.logger.error("Health check failed: database unreachable.")
+            return jsonify({"status": "degraded", "database": "unreachable"}), 503
 
     with app.app_context():
         db.create_all()
